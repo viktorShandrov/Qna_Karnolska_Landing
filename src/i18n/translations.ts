@@ -28,6 +28,18 @@ export interface TestimonialTranslation {
   quote: string;
   author: string;
   details?: string;
+  rating?: number;
+  date?: string;
+  isNew?: boolean;
+  reviewCount?: string;
+  avatarColor?: string;
+  initial?: string;
+  ownerReply?: {
+    author: string;
+    role: string;
+    date: string;
+    text: string;
+  };
 }
 
 export interface ArticleTranslation {
@@ -136,6 +148,11 @@ export interface Translations {
   };
   testimonials: {
     sectionTitle: string;
+    badge?: string;
+    subtitle?: string;
+    googleRatingText?: string;
+    googleReviewButton?: string;
+    googleMapsButton?: string;
     items: TestimonialTranslation[];
   };
   articles: {
@@ -351,24 +368,47 @@ export const translations: Record<Language, Translations> = {
     },
     testimonials: {
       sectionTitle: 'КАКВО СПОДЕЛЯТ МОИТЕ КЛИЕНТИ',
+      badge: 'ПРОВЕРЕНИ ОТЗИВИ В GOOGLE',
+      subtitle: 'Реални споделени преживявания и препоръки от клиенти в Google',
+      googleRatingText: '5.0 звезди в Google • Проверени отзиви',
+      googleReviewButton: 'ОСТАВЕТЕ ОТЗИВ В GOOGLE',
+      googleMapsButton: 'ВИЖТЕ В GOOGLE MAPS',
       items: [
         {
-          id: '1',
-          quote: 'Терапията с Яна ми помогна да се върна към себе си и да намеря вътрешен мир. Благодарна съм за подкрепата и разбирането.',
-          author: '– М.',
-          details: 'Индивидуална терапия'
+          id: 'nikola-ivanov',
+          author: 'Никола Иванов',
+          initial: 'Н',
+          avatarColor: 'bg-[#C2185B]',
+          reviewCount: '1 отзив • 0 снимки',
+          rating: 5,
+          date: 'преди 5 дни',
+          isNew: true,
+          quote: 'Яна е страхотна, красива, интуитивна и изключително контактна! Страхотен човек и невероятен психолог!',
+          details: 'Google отзив',
+          ownerReply: {
+            author: 'Яна Кърнолска – Психолог & Спортен психолог',
+            role: 'Собственик',
+            date: 'преди 3 дни',
+            text: 'Никола, благодаря от сърце за прекрасните думи и доверието! Радвам се, че усещането от съвместната ни работа е толкова ползотворно и вдъхновяващо.'
+          }
         },
         {
-          id: '2',
-          quote: 'Професионализъм, топлота и истинско желание да помогне. Препоръчвам с две ръце.',
-          author: '– К.',
-          details: 'Онлайн консултации'
-        },
-        {
-          id: '3',
-          quote: 'Сесиите с Яна са като разговор с приятел, който те разбира без думи. Това ми дава сила.',
-          author: '– Д.',
-          details: 'Терапия за двойки'
+          id: 'ana-micheva',
+          author: 'Ана Мичева',
+          initial: 'А',
+          avatarColor: 'bg-[#1976D2]',
+          reviewCount: '4 отзива • 0 снимки',
+          rating: 5,
+          date: 'преди 5 дни',
+          isNew: true,
+          quote: 'Препоръчвам от сърце! Една изключителна дама и истински професионалист, която съчетава висока компетентност, човечност, деликатност и невероятно отношение. Умее да предразполага, да изслушва с внимание и да вдъхва спокойствие и увереност. Срещите с нея оставят усещане за подкрепа, разбиране и надежда. Личи си, че професията за нея е призвание, а не просто работа. Благодаря за отношението, вниманието и професионализма! Заслужава най-висока оценка! 💖',
+          details: 'Google отзив',
+          ownerReply: {
+            author: 'Яна Кърнолска – Психолог & Спортен психолог',
+            role: 'Собственик',
+            date: 'преди 3 дни',
+            text: 'Ана, искрено благодаря за тези топли и трогателни думи! За мен е привилегия и истинско удоволствие да бъда до вас и да ви подкрепям в процеса.'
+          }
         }
       ]
     },
@@ -691,24 +731,47 @@ export const translations: Record<Language, Translations> = {
     },
     testimonials: {
       sectionTitle: 'WHAT CLIENTS SAY',
+      badge: 'VERIFIED GOOGLE REVIEWS',
+      subtitle: 'Authentic shared experiences and reviews from clients on Google',
+      googleRatingText: '5.0 Stars on Google • Verified Client Reviews',
+      googleReviewButton: 'WRITE A REVIEW ON GOOGLE',
+      googleMapsButton: 'VIEW ON GOOGLE MAPS',
       items: [
         {
-          id: '1',
-          quote: 'Therapy with Yana helped me reconnect with myself and rediscover inner peace. I am truly grateful for her insight and warmth.',
-          author: '– M.',
-          details: 'Individual Therapy'
+          id: 'nikola-ivanov',
+          author: 'Nikola Ivanov',
+          initial: 'N',
+          avatarColor: 'bg-[#C2185B]',
+          reviewCount: '1 review • 0 photos',
+          rating: 5,
+          date: '5 days ago',
+          isNew: true,
+          quote: 'Yana is amazing, intuitive, and remarkably approachable! A wonderful human being and an exceptional psychologist!',
+          details: 'Google Review',
+          ownerReply: {
+            author: 'Yana Karnolska – Psychologist & Sports Psychologist',
+            role: 'Owner',
+            date: '3 days ago',
+            text: 'Nikola, thank you from the bottom of my heart for the wonderful words and trust! I am so glad our work together feels this inspiring and rewarding.'
+          }
         },
         {
-          id: '2',
-          quote: 'Professionalism, warmth, and genuine dedication to helping. Highly recommended!',
-          author: '– K.',
-          details: 'Online Consultations'
-        },
-        {
-          id: '3',
-          quote: 'Sessions with Yana felt like talking with a trusted confidant who truly understands. It gave us clarity and strength.',
-          author: '– D.',
-          details: 'Couples Therapy'
+          id: 'ana-micheva',
+          author: 'Ana Micheva',
+          initial: 'A',
+          avatarColor: 'bg-[#1976D2]',
+          reviewCount: '4 reviews • 0 photos',
+          rating: 5,
+          date: '5 days ago',
+          isNew: true,
+          quote: 'Recommended from the bottom of my heart! An outstanding lady and a true professional who combines deep expertise, humanity, delicacy, and incredible care. She knows how to create comfort, listen attentively, and inspire calm and confidence. Sessions with her leave you with a sense of support, understanding, and hope. It is clear that this profession is a calling for her, not just a job. Thank you for your care, attention, and professionalism! Deserves the highest rating! 💖',
+          details: 'Google Review',
+          ownerReply: {
+            author: 'Yana Karnolska – Psychologist & Sports Psychologist',
+            role: 'Owner',
+            date: '3 days ago',
+            text: 'Ana, thank you sincerely for these touching and warm words! It is a genuine honor and pleasure to walk this journey together with you.'
+          }
         }
       ]
     },
