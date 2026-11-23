@@ -88,8 +88,17 @@ export interface Translations {
     subtitle: string;
     individualTitle: string;
     corporateTitle: string;
+    allTab: string;
     individualTab: string;
     corporateTab: string;
+    filterIndividual: string;
+    filterSports: string;
+    filterCouples: string;
+    filterCorporate: string;
+    searchPlaceholder: string;
+    noResultsFound: string;
+    resetFilters: string;
+    backToHome: string;
     durationLabel: string;
     formatLabel: string;
     bookButton: string;
@@ -97,6 +106,18 @@ export interface Translations {
     popularBadge: string;
     customOfferText: string;
     note: string;
+    previewTag: string;
+    previewTitle: string;
+    previewSubtitle: string;
+    viewAllButton: string;
+    directBookText: string;
+    cardFrom: string;
+    cardIndividualTitle: string;
+    cardIndividualDesc: string;
+    cardSportsTitle: string;
+    cardSportsDesc: string;
+    cardCorporateTitle: string;
+    cardCorporateDesc: string;
     items: PricingItem[];
   };
   about: {
@@ -230,7 +251,7 @@ export const translations: Record<Language, Translations> = {
     nav: {
       home: 'НАЧАЛО',
       services: 'УСЛУГИ',
-      pricing: 'ЦЕНИ',
+      pricing: 'УСЛУГИ И ЦЕНИ',
       about: 'ЗА МЕН',
       articles: 'СТАТИИ',
       approach: 'ПОДХОД',
@@ -275,8 +296,17 @@ export const translations: Record<Language, Translations> = {
       subtitle: 'Прозрачност, професионално отношение и индивидуален подход',
       individualTitle: 'Индивидуални и спортни консултации',
       corporateTitle: 'Корпоративни услуги и обучения',
+      allTab: 'Всички цени',
       individualTab: 'Индивидуални & Спорт',
       corporateTab: 'Бизнес & Екипи',
+      filterIndividual: 'Индивидуални',
+      filterSports: 'Спортна психология',
+      filterCouples: 'Двойки & Семейни',
+      filterCorporate: 'Бизнес & Организации',
+      searchPlaceholder: 'Търси услуга (напр. спорт, двойки, стрес)...',
+      noResultsFound: 'Няма намерени услуги по зададените филтри.',
+      resetFilters: 'Изчисти филтрите',
+      backToHome: 'Към началната страница',
       durationLabel: 'Продължителност:',
       formatLabel: 'Формат:',
       bookButton: 'ЗАПАЗИ ЧАС',
@@ -284,6 +314,18 @@ export const translations: Record<Language, Translations> = {
       popularBadge: 'ПРЕПОРЪЧАНО',
       customOfferText: 'Индивидуална оферта',
       note: 'Всички индивидуални консултации се провеждат присъствено в уютния кабинет в София (ж.к. Белите брези) или онлайн чрез защитена видеовръзка.',
+      previewTag: 'ПРОЗРАЧНОСТ & СТОЙНОСТ',
+      previewTitle: 'ЦЕНОРАЗПИС И УСЛОВИЯ',
+      previewSubtitle: 'Ясни условия без скрити такси. Гъвкав избор между присъствени сесии в София или удобни онлайн срещи.',
+      viewAllButton: 'ВИЖ ПЪЛНИЯ ЦЕНОРАЗПИС И ФИЛТРИ',
+      directBookText: 'Или запазете час директно',
+      cardFrom: 'от',
+      cardIndividualTitle: 'Индивидуални консултации',
+      cardIndividualDesc: 'Личностно развитие, вътрешен баланс, тревожност, самооценка и преодоляване на стреса.',
+      cardSportsTitle: 'Спортна психология',
+      cardSportsDesc: 'Психологическа подготовка, предсъстезателна нагласа, фокус и високи спортни постижения.',
+      cardCorporateTitle: 'Бизнес & Екипи',
+      cardCorporateDesc: 'Консултиране на мениджъри, превенция на бърнаут и интерактивни обучения за екипи.',
       items: PRICING_DATA
     },
     about: {
@@ -507,7 +549,7 @@ export const translations: Record<Language, Translations> = {
     nav: {
       home: 'HOME',
       services: 'SERVICES',
-      pricing: 'PRICING',
+      pricing: 'SERVICES & PRICING',
       about: 'ABOUT',
       articles: 'ARTICLES',
       approach: 'APPROACH',
@@ -557,8 +599,17 @@ export const translations: Record<Language, Translations> = {
       subtitle: 'Transparency, professionalism, and individual approach',
       individualTitle: 'Individual & Sports Consultations',
       corporateTitle: 'Corporate Services & Team Trainings',
+      allTab: 'All Services',
       individualTab: 'Individual & Sports',
       corporateTab: 'Business & Teams',
+      filterIndividual: 'Individual',
+      filterSports: 'Sports Psychology',
+      filterCouples: 'Couples & Family',
+      filterCorporate: 'Business & Teams',
+      searchPlaceholder: 'Search service (e.g. sports, couples, stress)...',
+      noResultsFound: 'No services found matching the active filters.',
+      resetFilters: 'Reset filters',
+      backToHome: 'Back to Home',
       durationLabel: 'Duration:',
       formatLabel: 'Format:',
       bookButton: 'BOOK A SESSION',
@@ -566,6 +617,18 @@ export const translations: Record<Language, Translations> = {
       popularBadge: 'RECOMMENDED',
       customOfferText: 'Custom Offer',
       note: 'All individual sessions take place in person at our practice in Sofia (Beli Brezi) or online via confidential video call.',
+      previewTag: 'TRANSPARENCY & VALUE',
+      previewTitle: 'PRICING & SESSIONS',
+      previewSubtitle: 'Clear terms with no hidden fees. Flexible choice between in-person meetings in Sofia or secure online video sessions.',
+      viewAllButton: 'VIEW FULL PRICE LIST & FILTERS',
+      directBookText: 'Or book a session directly',
+      cardFrom: 'from',
+      cardIndividualTitle: 'Individual Sessions',
+      cardIndividualDesc: 'Personal development, emotional balance, anxiety, confidence, and stress management.',
+      cardSportsTitle: 'Sports Psychology',
+      cardSportsDesc: 'Mental preparation, pre-competition focus, resilience, and athletic peak performance.',
+      cardCorporateTitle: 'Business & Teams',
+      cardCorporateDesc: 'Leadership consultations, burnout prevention, and interactive corporate team workshops.',
       items: PRICING_DATA
     },
     about: {

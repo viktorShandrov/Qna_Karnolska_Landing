@@ -8,14 +8,27 @@ import { ViberIcon } from './ViberIcon';
 
 interface FooterProps {
   onOpenAdmin?: () => void;
+  isPricingPage?: boolean;
+  onNavigateToHome?: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
+export const Footer: React.FC<FooterProps> = ({ 
+  onOpenAdmin,
+  isPricingPage = false,
+  onNavigateToHome,
+}) => {
   const { t, language } = useLanguage();
 
   const locationText = language === 'en'
     ? 'Sofia, Beli Brezi, bl. 14, ground floor / Online'
     : CONTACT_DATA.location;
+
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (isPricingPage && onNavigateToHome) {
+      e.preventDefault();
+      onNavigateToHome();
+    }
+  };
 
   return (
     <footer className="bg-[#FBF9F5] text-[#2C2A29] pt-12 pb-8 border-t border-[#EAE4D8]">
@@ -26,7 +39,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
           
           {/* Column 1: Monogram Logo */}
           <div className="flex flex-col items-center md:items-start text-center md:text-left">
-            <MonogramLogo size="lg" />
+            <MonogramLogo size="lg" href="#hero" onClick={handleLogoClick} />
           </div>
 
           {/* Column 2: Direct Contact Details */}

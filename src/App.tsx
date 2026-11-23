@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { Services } from './components/Services';
-import { Pricing } from './components/Pricing';
+import { PricingPreview } from './components/PricingPreview';
+import { PricingPage } from './components/PricingPage';
 import { About } from './components/About';
 import { ArticlesArch } from './components/ArticlesArch';
 import { Approach } from './components/Approach';
@@ -20,8 +20,18 @@ import { updatePageSeo } from './utils/seo';
 import { MessageCircle } from 'lucide-react';
 import { useLanguage } from './i18n/LanguageContext';
 
+const isPricingRoute = (pathname: string): boolean => {
+  if (typeof window === 'undefined') return false;
+  const clean = pathname.toLowerCase().replace(/^\/(bg|en)(\/|$)/, '/');
+  return clean === '/pricing' || clean === '/prices' || clean === '/tseni' || clean.startsWith('/pricing/') || clean.startsWith('/prices/') || clean.startsWith('/tseni/');
+};
+
 export function App() {
   const { t, language } = useLanguage();
+  const [isPricingPage, setIsPricingPage] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return isPricingRoute(window.location.pathname);
+  });
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [activeServiceId, setActiveServiceId] = useState<string | undefined>(undefined);
   const [selectedServiceForDetail, setSelectedServiceForDetail] = useState<ServiceItem | null>(null);
@@ -34,7 +44,7 @@ export function App() {
     articlesRef.current = articles;
   }, [articles]);
 
-  // Sync SEO metadata and title whenever booking, selected article, or language changes
+  // Sync SEO metadata and title whenever booking, selected article, pricing page or language changes
   useEffect(() => {
     if (isBookingOpen) {
       const authorSuffix = language === 'en' ? 'Yana Karnolska' : 'Яна Кърнолска';
@@ -42,10 +52,21 @@ export function App() {
       document.title = `${bookingTitle} | ${authorSuffix}`;
     } else if (selectedArticleForDetail) {
       updatePageSeo({ article: selectedArticleForDetail, language });
+    } else if (isPricingPage) {
+      const authorSuffix = language === 'en' ? 'Yana Karnolska – Psychologist Sofia' : 'Яна Кърнолска – Психолог София';
+      const pricingTitle = language === 'en' ? 'Service Pricing & Consultations' : 'Ценоразпис на услугите и консултации';
+      const pricingDesc = language === 'en'
+        ? 'Transparent pricing for individual psychological sessions, sports psychology, and corporate workshops in Sofia and online.'
+        : 'Прозрачни цени за индивидуални психологически консултации, спортна психология и корпоративни програми в София и онлайн.';
+      updatePageSeo({
+        title: `${pricingTitle} | ${authorSuffix}`,
+        description: pricingDesc,
+        language
+      });
     } else {
       updatePageSeo({ language });
     }
-  }, [isBookingOpen, selectedArticleForDetail, language]);
+  }, [isBookingOpen, selectedArticleForDetail, isPricingPage, language]);
 
   const loadAndSelectArticle = async (articleId: string, initialArticle?: ArticleItem) => {
     const base = initialArticle || articlesRef.current.find((a) => a.id === articleId);
@@ -113,6 +134,9 @@ export function App() {
         setIsAdminOpen(true);
       }
 
+      // Sync pricing page state
+      setIsPricingPage(isPricingRoute(window.location.pathname));
+
       // Check clean URL path for booking (e.g. /booking, /booking/couples)
       const booking = parseBookingFromUrl();
       if (booking.isOpen) {
@@ -145,6 +169,9 @@ export function App() {
       const searchParams = new URLSearchParams(window.location.search);
       const articleId = searchParams.get('article');
       const hash = window.location.hash;
+
+      // Sync pricing page state on back/forward
+      setIsPricingPage(isPricingRoute(window.location.pathname));
 
       if (hash === '#admin') {
         setIsAdminOpen(true);
@@ -216,15 +243,51 @@ export function App() {
     window.history.pushState({ booking: true, serviceId }, '', newUrl);
   };
 
+  const handleNavigateToPricing = () => {
+    const hasEnPrefix = window.location.pathname.startsWith('/en') || language === 'en';
+    const hasBgPrefix = window.location.pathname.startsWith('/bg');
+    const langPrefix = hasEnPrefix ? '/en' : (hasBgPrefix ? '/bg' : '');
+    const newUrl = `${langPrefix}/pricing`;
+
+    window.history.pushState({ page: 'pricing' }, '', newUrl);
+    setIsPricingPage(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleNavigateToHome = (hash?: string) => {
+    const hasEnPrefix = window.location.pathname.startsWith('/en') || language === 'en';
+    const hasBgPrefix = window.location.pathname.startsWith('/bg');
+    const langPrefix = hasEnPrefix ? '/en' : (hasBgPrefix ? '/bg' : '');
+    const cleanHash = hash ? (hash.startsWith('#') ? hash : `#${hash}`) : '';
+    const newUrl = `${langPrefix}/${cleanHash}`;
+
+    window.history.pushState({ page: 'home' }, '', newUrl);
+    setIsPricingPage(false);
+
+    if (cleanHash) {
+      setTimeout(() => {
+        const targetId = cleanHash.replace('#', '');
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }, 50);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   const handleCloseBooking = () => {
     setIsBookingOpen(false);
     setActiveServiceId(undefined);
 
-    // Revert URL to home path cleanly
+    // Revert URL cleanly to pricing path or home path depending on where the user was
     const hasEnPrefix = window.location.pathname.startsWith('/en');
     const hasBgPrefix = window.location.pathname.startsWith('/bg');
     const langPrefix = hasEnPrefix ? '/en' : (hasBgPrefix ? '/bg' : '');
-    const homePath = langPrefix ? `${langPrefix}/` : '/';
+    const defaultPath = isPricingPage ? `${langPrefix}/pricing` : (langPrefix ? `${langPrefix}/` : '/');
 
     let currentPath = window.location.pathname;
     if (
@@ -232,7 +295,7 @@ export function App() {
       currentPath.includes('/book') ||
       currentPath.includes('/zapazi-chas')
     ) {
-      currentPath = homePath;
+      currentPath = defaultPath;
     }
 
     const searchParams = new URLSearchParams(window.location.search);
@@ -260,28 +323,46 @@ export function App() {
   return (
     <div className="min-h-screen bg-[#FBF9F5] text-[#2C2A29] flex flex-col font-sans selection:bg-[#747D68] selection:text-white">
       {/* Navigation */}
-      <Navbar onOpenBooking={() => handleOpenBooking()} />
+      <Navbar 
+        onOpenBooking={() => handleOpenBooking()} 
+        isPricingPage={isPricingPage}
+        onNavigateToPricing={handleNavigateToPricing}
+        onNavigateToHome={handleNavigateToHome}
+      />
 
       {/* Main Content Sections */}
       <main className="flex-grow">
-        <Hero onOpenBooking={() => handleOpenBooking()} />
-        <Services 
-          onSelectService={handleSelectService} 
-          onOpenBooking={handleOpenBooking} 
-        />
-        <Pricing onOpenBooking={handleOpenBooking} />
-        <About onOpenBooking={() => handleOpenBooking()} />
-        <ArticlesArch 
-          articles={articles}
-          onSelectArticle={handleSelectArticle}
-        />
-        <Approach />
-        <Testimonials />
-        <OfficeMap />
+        {isPricingPage ? (
+          <PricingPage 
+            onOpenBooking={handleOpenBooking}
+            onNavigateToHome={handleNavigateToHome}
+            onSelectService={handleSelectService}
+          />
+        ) : (
+          <>
+            <Hero onOpenBooking={() => handleOpenBooking()} />
+            <About onOpenBooking={() => handleOpenBooking()} />
+            <PricingPreview 
+              onNavigateToPricing={handleNavigateToPricing}
+              onOpenBooking={handleOpenBooking}
+            />
+            <ArticlesArch 
+              articles={articles}
+              onSelectArticle={handleSelectArticle}
+            />
+            <Approach />
+            <Testimonials />
+            <OfficeMap />
+          </>
+        )}
       </main>
 
       {/* Footer */}
-      <Footer onOpenAdmin={() => setIsAdminOpen(true)} />
+      <Footer 
+        onOpenAdmin={() => setIsAdminOpen(true)} 
+        isPricingPage={isPricingPage}
+        onNavigateToHome={() => handleNavigateToHome()}
+      />
 
       {/* Floating Quick Action Button (Mobile/Desktop) */}
       <div className="fixed bottom-6 right-6 z-40">

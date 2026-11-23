@@ -7,9 +7,17 @@ import { LanguageSwitcher } from './LanguageSwitcher';
 
 interface NavbarProps {
   onOpenBooking: () => void;
+  isPricingPage?: boolean;
+  onNavigateToPricing?: () => void;
+  onNavigateToHome?: (hash?: string) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
+export const Navbar: React.FC<NavbarProps> = ({ 
+  onOpenBooking,
+  isPricingPage = false,
+  onNavigateToPricing,
+  onNavigateToHome,
+}) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { t } = useLanguage();
@@ -24,14 +32,42 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
 
   const navLinks = [
     { name: t.nav.home, href: '#hero' },
-    { name: t.nav.services, href: '#services' },
-    { name: t.nav.pricing, href: '#pricing' },
     { name: t.nav.about, href: '#about' },
+    { name: t.nav.pricing, href: '#pricing', isPricing: true },
     { name: t.nav.articles, href: '#articles' },
     { name: t.nav.approach, href: '#approach' },
     { name: t.nav.testimonials, href: '#testimonials' },
     { name: t.nav.contact, href: '#contact' },
   ];
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, link: { name: string; href: string; isPricing?: boolean }) => {
+    if (link.isPricing) {
+      if (onNavigateToPricing) {
+        e.preventDefault();
+        setIsMobileMenuOpen(false);
+        onNavigateToPricing();
+        return;
+      }
+    }
+
+    if (isPricingPage) {
+      e.preventDefault();
+      setIsMobileMenuOpen(false);
+      if (onNavigateToHome) {
+        onNavigateToHome(link.href);
+      }
+      return;
+    }
+
+    setIsMobileMenuOpen(false);
+  };
+
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (isPricingPage && onNavigateToHome) {
+      e.preventDefault();
+      onNavigateToHome('#hero');
+    }
+  };
 
   return (
     <header 
@@ -49,20 +85,28 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
           
           {/* Logo */}
           <div className="flex-shrink-0">
-            <MonogramLogo size="md" />
+            <MonogramLogo size="md" href="#hero" onClick={handleLogoClick} />
           </div>
 
           {/* Desktop Navigation Links */}
           <nav className="hidden md:flex items-center space-x-6 lg:space-x-9">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="text-[11px] lg:text-xs uppercase tracking-[0.2em] text-[#363330] hover:text-[#747D68] font-normal transition-colors duration-200"
-              >
-                {link.name}
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const isActivePricing = isPricingPage && link.isPricing;
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={(e) => handleLinkClick(e, link)}
+                  className={`text-[11px] lg:text-xs uppercase tracking-[0.2em] font-normal transition-colors duration-200 ${
+                    isActivePricing
+                      ? 'text-[#676F5C] font-semibold border-b border-[#676F5C] pb-0.5'
+                      : 'text-[#363330] hover:text-[#747D68]'
+                  }`}
+                >
+                  {link.name}
+                </a>
+              );
+            })}
           </nav>
 
           {/* Right Area: Language Switcher + CTA Button (Desktop) */}
@@ -107,16 +151,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
         style={{ backgroundColor: 'rgba(255, 255, 255, 0.96)' }}
       >
         <div className="max-w-7xl mx-auto px-6 flex flex-col space-y-3.5">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="text-xs uppercase tracking-[0.2em] text-[#2C2A29] hover:text-[#4E5848] font-medium py-2 border-b border-[#E2DDD5]/60 transition-colors"
-            >
-              {link.name}
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const isActivePricing = isPricingPage && link.isPricing;
+            return (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={(e) => handleLinkClick(e, link)}
+                className={`text-xs uppercase tracking-[0.2em] font-medium py-2 border-b border-[#E2DDD5]/60 transition-colors ${
+                  isActivePricing ? 'text-[#676F5C] font-semibold' : 'text-[#2C2A29] hover:text-[#4E5848]'
+                }`}
+              >
+                {link.name}
+              </a>
+            );
+          })}
           
           <div className="pt-2 flex flex-col gap-3">
             <button

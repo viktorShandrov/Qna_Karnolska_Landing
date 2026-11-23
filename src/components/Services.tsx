@@ -7,11 +7,12 @@ import { Sparkles, Clock, ArrowRight, ChevronDown, ChevronUp } from 'lucide-reac
 interface ServicesProps {
   onSelectService: (service: ServiceItem) => void;
   onOpenBooking?: (serviceName?: string) => void;
+  onNavigateToPricing?: () => void;
 }
 
 type TabType = 'all' | 'individual' | 'sports' | 'business' | 'group';
 
-export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
+export const Services: React.FC<ServicesProps> = ({ onSelectService, onNavigateToPricing }) => {
   const { t, language } = useLanguage();
   const [selectedTab, setSelectedTab] = useState<TabType>('individual');
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
@@ -225,13 +226,20 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
 
         {/* Quick CTA to Full Pricing */}
         <div className="mt-16 text-center">
-          <a
-            href="#pricing"
+          <button
+            onClick={() => {
+              if (onNavigateToPricing) {
+                onNavigateToPricing();
+              } else {
+                const el = document.getElementById('pricing');
+                el?.scrollIntoView({ behavior: 'smooth' });
+              }
+            }}
             className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#676F5C] hover:text-[#4A5141] font-medium border-b border-[#676F5C]/40 pb-1 hover:border-[#676F5C] transition-colors"
           >
-            <span>{language === 'en' ? 'View transparent service pricing table' : 'Вижте подробния ценоразпис на услугите'}</span>
+            <span>{language === 'en' ? 'View transparent service pricing table & filters' : 'Вижте подробния ценоразпис на услугите и филтри'}</span>
             <ArrowRight className="w-3.5 h-3.5" />
-          </a>
+          </button>
         </div>
 
       </div>

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { LeafOrnament } from './LeafOrnament';
-import { ABOUT_DATA } from '../data/content';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, MapPin } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 
 interface AboutProps {
@@ -10,18 +9,35 @@ interface AboutProps {
 
 export const About: React.FC<AboutProps> = ({ onOpenBooking: _onOpenBooking }) => {
   const [showExtended, setShowExtended] = useState(false);
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+
+  const additionalPhotos = [
+    { 
+      src: '/yana_images/2026-11-09 (1).png', 
+      alt: language === 'en' ? 'Yana Karnolska during consultation' : 'Яна Кърнолска по време на консултация' 
+    },
+    { 
+      src: '/yana_images/2026-11-09 (2).png', 
+      alt: language === 'en' ? 'Yana Karnolska – Psychologist Sofia' : 'Яна Кърнолска – Психолог София' 
+    },
+    { 
+      src: '/yana_images/2026-11-09 (3).png', 
+      alt: language === 'en' ? 'Yana Karnolska in her cabinet' : 'Яна Кърнолска в кабинета' 
+    },
+  ];
 
   return (
     <section id="about" className="py-20 md:py-28 bg-[#525D4D] text-[#FBF9F5] relative overflow-hidden">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Main 2-Column Section */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           
-          {/* Left Column: Arched Interior Photo (Quarter arch top-right) */}
+          {/* Left Column: Main Photo (about.png - normal rounded corners) */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[340px] sm:max-w-[380px] aspect-[4/4.5] overflow-hidden rounded-tr-[180px] sm:rounded-tr-[240px] lg:rounded-tr-[280px] rounded-tl-lg rounded-b-lg">
+            <div className="relative w-full max-w-[340px] sm:max-w-[380px] aspect-[4/5] overflow-hidden rounded-2xl sm:rounded-3xl shadow-2xl border border-white/15">
               <img
-                src={ABOUT_DATA.image}
+                src="/yana_images/about.png"
                 alt={t.about.imageAlt}
                 className="w-full h-full object-cover"
                 loading="lazy"
@@ -80,6 +96,76 @@ export const About: React.FC<AboutProps> = ({ onOpenBooking: _onOpenBooking }) =
           </div>
 
         </div>
+
+        {/* ============================================================== */}
+        {/* EXPANDED STATE: ROOM PHOTO WITH CAPTION + GALLERY OF 3 PHOTOS */}
+        {/* ============================================================== */}
+        {showExtended && (
+          <div className="mt-14 sm:mt-20 pt-10 border-t border-white/20 animate-fadeIn space-y-12">
+            
+            {/* Room Photo Card with Detailed Caption */}
+            <div className="bg-[#444E3F] rounded-3xl overflow-hidden border border-white/15 shadow-2xl grid grid-cols-1 md:grid-cols-12 items-center">
+              <div className="md:col-span-7 h-[280px] sm:h-[350px] md:h-[400px] overflow-hidden relative">
+                <img
+                  src="/yana_images/room.png"
+                  alt={language === 'en' ? 'Psychological cabinet in Sofia - Beli Brezi' : 'Кабинет по психология в София - Белите брези'}
+                  className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+              <div className="md:col-span-5 p-7 sm:p-9 lg:p-11 flex flex-col justify-center">
+                <span className="text-[10px] uppercase tracking-[0.25em] text-cream-200 font-medium block mb-2.5">
+                  {language === 'en' ? 'CABINET & ATMOSPHERE' : 'КАБИНЕТ И АТМОСФЕРА'}
+                </span>
+                <h3 className="font-serif text-2xl sm:text-3xl font-normal text-[#FBF9F5] mb-3 leading-snug">
+                  {language === 'en' ? 'The Cabinet in Sofia' : 'Кабинетът в София'}
+                </h3>
+                <p className="font-serif text-sm sm:text-base text-[#FBF9F5]/90 leading-relaxed font-light mb-5">
+                  {language === 'en'
+                    ? 'A quiet, confidential space in Beli Brezi, Sofia, designed with warmth and natural light to help you feel completely secure, unhurried, and genuinely heard.'
+                    : 'Уютно, защитено и спокойно пространство в кв. Белите брези, създадено с естествена светлина и комфорт, за да се чувствате в пълна сигурност, дискретност и разбиране.'}
+                </p>
+                <div className="flex items-center gap-2.5 text-xs text-cream-200/90 pt-3 border-t border-white/10">
+                  <MapPin className="w-4 h-4 text-cream-200 flex-shrink-0" />
+                  <span className="font-light tracking-wide">
+                    {language === 'en' ? 'Sofia, Beli Brezi, bl. 14 / Secure Online' : 'София, ж.к. Белите брези, бл. 14 / Онлайн'}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Additional Photos Gallery (3 pictures) */}
+            <div>
+              <div className="text-center max-w-xl mx-auto mb-8">
+                <span className="text-[10px] uppercase tracking-[0.25em] text-cream-200 font-medium block mb-1.5">
+                  {language === 'en' ? 'PROFESSIONAL ENVIRONMENT' : 'ПРОФЕСИОНАЛНА СРЕДА'}
+                </span>
+                <h4 className="font-serif text-xl sm:text-2xl font-normal text-[#FBF9F5]">
+                  {language === 'en' ? 'Consultations & Practice' : 'В работния процес'}
+                </h4>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 lg:gap-8">
+                {additionalPhotos.map((photo, idx) => (
+                  <div
+                    key={idx}
+                    className="group relative rounded-2xl overflow-hidden aspect-[3/4] border border-white/15 shadow-lg bg-[#444E3F]"
+                  >
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+          </div>
+        )}
+
       </div>
     </section>
   );
