@@ -8,6 +8,7 @@ import { LanguageSwitcher } from './LanguageSwitcher';
 interface NavbarProps {
   onOpenBooking: () => void;
   isPricingPage?: boolean;
+  isBookingPage?: boolean;
   onNavigateToPricing?: () => void;
   onNavigateToHome?: (hash?: string) => void;
 }
@@ -15,6 +16,7 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ 
   onOpenBooking,
   isPricingPage = false,
+  isBookingPage = false,
   onNavigateToPricing,
   onNavigateToHome,
 }) => {
@@ -50,7 +52,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       }
     }
 
-    if (isPricingPage) {
+    if (isPricingPage || isBookingPage) {
       e.preventDefault();
       setIsMobileMenuOpen(false);
       if (onNavigateToHome) {
@@ -63,7 +65,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (isPricingPage && onNavigateToHome) {
+    if ((isPricingPage || isBookingPage) && onNavigateToHome) {
       e.preventDefault();
       onNavigateToHome('#hero');
     }

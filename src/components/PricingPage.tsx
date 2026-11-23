@@ -319,13 +319,17 @@ export const PricingPage: React.FC<PricingPageProps> = ({
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Top Back Navigation Bar / Breadcrumbs */}
-        <div className="mb-6 sm:mb-8 flex items-center justify-between">
+        <div className="mb-6 sm:mb-8 flex items-center justify-between gap-4">
           <button
+            type="button"
             onClick={() => onNavigateToHome()}
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#676F5C] hover:text-[#383E32] font-medium transition-colors group"
+            className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-[#EAE4D8]/90 hover:bg-[#DDD5C7] text-[#3D3A37] hover:text-[#2C2A29] border border-[#DDD5C7] text-xs uppercase tracking-[0.16em] font-medium transition-all duration-200 cursor-pointer shadow-xs active:scale-95 group"
+            aria-label={t.pricing.backToHome}
           >
-            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-            <span>{t.pricing.backToHome}</span>
+            <div className="w-6 h-6 rounded-full bg-white/80 group-hover:bg-white flex items-center justify-center transition-colors shadow-xs">
+              <ArrowLeft className="w-3.5 h-3.5 text-[#525D4D] transition-transform group-hover:-translate-x-0.5" />
+            </div>
+            <span className="font-serif">{t.pricing.backToHome}</span>
           </button>
 
           <span className="text-[11px] uppercase tracking-widest text-[#8C8880] hidden sm:inline">
@@ -685,13 +689,17 @@ export const PricingPage: React.FC<PricingPageProps> = ({
             </a>
           </div>
 
-          <div className="mt-8 pt-6 border-t border-[#DDD5C7]/70">
+          <div className="mt-8 pt-6 border-t border-[#DDD5C7]/70 flex items-center justify-start">
             <button
+              type="button"
               onClick={() => onNavigateToHome()}
-              className="text-xs uppercase tracking-wider text-[#63605C] hover:text-[#2C2A29] font-medium inline-flex items-center gap-1.5 transition-colors"
+              className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-[#EAE4D8]/90 hover:bg-[#DDD5C7] text-[#3D3A37] hover:text-[#2C2A29] border border-[#DDD5C7] text-xs uppercase tracking-[0.16em] font-medium transition-all duration-200 cursor-pointer shadow-xs active:scale-95 group"
+              aria-label={t.pricing.backToHome}
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>{t.pricing.backToHome}</span>
+              <div className="w-6 h-6 rounded-full bg-white/80 group-hover:bg-white flex items-center justify-center transition-colors shadow-xs">
+                <ArrowLeft className="w-3.5 h-3.5 text-[#525D4D] transition-transform group-hover:-translate-x-0.5" />
+              </div>
+              <span className="font-serif">{t.pricing.backToHome}</span>
             </button>
           </div>
         </div>

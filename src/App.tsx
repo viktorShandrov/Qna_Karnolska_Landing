@@ -3,13 +3,13 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { PricingPreview } from './components/PricingPreview';
 import { PricingPage } from './components/PricingPage';
+import { BookingPage } from './components/BookingPage';
 import { About } from './components/About';
 import { ArticlesArch } from './components/ArticlesArch';
 import { Approach } from './components/Approach';
 import { Testimonials } from './components/Testimonials';
 import { OfficeMap } from './components/OfficeMap';
 import { Footer } from './components/Footer';
-import { BookingModal } from './components/BookingModal';
 import { ServiceModal } from './components/ServiceModal';
 import { ArticleModal } from './components/ArticleModal';
 import { AdminArticlesModal } from './components/AdminArticlesModal';
@@ -26,14 +26,53 @@ const isPricingRoute = (pathname: string): boolean => {
   return clean === '/pricing' || clean === '/prices' || clean === '/tseni' || clean.startsWith('/pricing/') || clean.startsWith('/prices/') || clean.startsWith('/tseni/');
 };
 
+// Helper to detect booking route from URL pathname (e.g. /booking, /booking/couples) or fallbacks
+const parseBookingFromUrl = (): { isBooking: boolean; serviceId?: string } => {
+  if (typeof window === 'undefined') return { isBooking: false };
+
+  const pathname = window.location.pathname.toLowerCase();
+  
+  // Clean URL paths without '?', e.g. /booking, /booking/couples, /bg/booking, /en/booking
+  const match = pathname.match(/(?:\/(?:bg|en))?\/(?:booking|book|zapazi-chas)(?:\/([a-z0-9_-]+))?\/?$/);
+  if (match) {
+    const rawServiceId = match[1];
+    const serviceId = rawServiceId && rawServiceId !== 'true' && rawServiceId !== 'all' ? rawServiceId : undefined;
+    return { isBooking: true, serviceId };
+  }
+
+  // Backwards compatibility for query params (?booking=...) or hash (#booking)
+  const searchParams = new URLSearchParams(window.location.search);
+  const bookingQuery = searchParams.get('booking') || searchParams.get('book');
+  const hash = window.location.hash;
+
+  if (bookingQuery) {
+    const serviceId = (bookingQuery !== 'true' && bookingQuery !== '1') ? bookingQuery : undefined;
+    return { isBooking: true, serviceId };
+  }
+
+  if (hash === '#booking' || hash === '#book' || hash.startsWith('#book-') || hash.startsWith('#booking-')) {
+    const serviceFromHash = hash.replace(/^#(booking-|book-)/, '');
+    const serviceId = (serviceFromHash && serviceFromHash !== 'booking' && serviceFromHash !== 'book') ? serviceFromHash : undefined;
+    return { isBooking: true, serviceId };
+  }
+
+  return { isBooking: false, serviceId: undefined };
+};
+
 export function App() {
   const { t, language } = useLanguage();
   const [isPricingPage, setIsPricingPage] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     return isPricingRoute(window.location.pathname);
   });
-  const [isBookingOpen, setIsBookingOpen] = useState(false);
-  const [activeServiceId, setActiveServiceId] = useState<string | undefined>(undefined);
+  const [isBookingPage, setIsBookingPage] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return parseBookingFromUrl().isBooking;
+  });
+  const [activeServiceId, setActiveServiceId] = useState<string | undefined>(() => {
+    if (typeof window === 'undefined') return undefined;
+    return parseBookingFromUrl().serviceId;
+  });
   const [selectedServiceForDetail, setSelectedServiceForDetail] = useState<ServiceItem | null>(null);
   const [selectedArticleForDetail, setSelectedArticleForDetail] = useState<ArticleItem | null>(null);
   const [articles, setArticles] = useState<ArticleItem[]>(() => getStoredArticles());
@@ -46,10 +85,17 @@ export function App() {
 
   // Sync SEO metadata and title whenever booking, selected article, pricing page or language changes
   useEffect(() => {
-    if (isBookingOpen) {
+    if (isBookingPage) {
       const authorSuffix = language === 'en' ? 'Yana Karnolska' : 'Яна Кърнолска';
       const bookingTitle = language === 'en' ? 'Book a Consultation' : 'Запази час за консултация';
-      document.title = `${bookingTitle} | ${authorSuffix}`;
+      const bookingDesc = language === 'en'
+        ? 'Book an individual, sports, or personal development psychological consultation with Yana Karnolska in Sofia or online.'
+        : 'Запазете час за индивидуална, спортна или консултация за личностно развитие с Яна Кърнолска в София или онлайн.';
+      updatePageSeo({
+        title: `${bookingTitle} | ${authorSuffix}`,
+        description: bookingDesc,
+        language
+      });
     } else if (selectedArticleForDetail) {
       updatePageSeo({ article: selectedArticleForDetail, language });
     } else if (isPricingPage) {
@@ -66,7 +112,7 @@ export function App() {
     } else {
       updatePageSeo({ language });
     }
-  }, [isBookingOpen, selectedArticleForDetail, isPricingPage, language]);
+  }, [isBookingPage, selectedArticleForDetail, isPricingPage, language]);
 
   const loadAndSelectArticle = async (articleId: string, initialArticle?: ArticleItem) => {
     const base = initialArticle || articlesRef.current.find((a) => a.id === articleId);
@@ -90,39 +136,6 @@ export function App() {
     }
   };
 
-  // Helper to detect booking route from URL pathname (e.g. /booking, /booking/couples) or fallbacks
-  const parseBookingFromUrl = (): { isOpen: boolean; serviceId?: string } => {
-    if (typeof window === 'undefined') return { isOpen: false };
-
-    const pathname = window.location.pathname.toLowerCase();
-    
-    // Clean URL paths without '?', e.g. /booking, /booking/couples, /bg/booking, /en/booking
-    const match = pathname.match(/(?:\/(?:bg|en))?\/(?:booking|book|zapazi-chas)(?:\/([a-z0-9_-]+))?\/?$/);
-    if (match) {
-      const rawServiceId = match[1];
-      const serviceId = rawServiceId && rawServiceId !== 'true' && rawServiceId !== 'all' ? rawServiceId : undefined;
-      return { isOpen: true, serviceId };
-    }
-
-    // Backwards compatibility for query params (?booking=...) or hash (#booking)
-    const searchParams = new URLSearchParams(window.location.search);
-    const bookingQuery = searchParams.get('booking') || searchParams.get('book');
-    const hash = window.location.hash;
-
-    if (bookingQuery) {
-      const serviceId = (bookingQuery !== 'true' && bookingQuery !== '1') ? bookingQuery : undefined;
-      return { isOpen: true, serviceId };
-    }
-
-    if (hash === '#booking' || hash === '#book' || hash.startsWith('#book-') || hash.startsWith('#booking-')) {
-      const serviceFromHash = hash.replace(/^#(booking-|book-)/, '');
-      const serviceId = (serviceFromHash && serviceFromHash !== 'booking' && serviceFromHash !== 'book') ? serviceFromHash : undefined;
-      return { isOpen: true, serviceId };
-    }
-
-    return { isOpen: false, serviceId: undefined };
-  };
-
   useEffect(() => {
     // Helper to check URL for article, booking, or admin deep links
     const checkUrlRoute = (currentArticles: ArticleItem[]) => {
@@ -134,14 +147,15 @@ export function App() {
         setIsAdminOpen(true);
       }
 
-      // Sync pricing page state
-      setIsPricingPage(isPricingRoute(window.location.pathname));
-
       // Check clean URL path for booking (e.g. /booking, /booking/couples)
       const booking = parseBookingFromUrl();
-      if (booking.isOpen) {
+      if (booking.isBooking) {
         setActiveServiceId(booking.serviceId);
-        setIsBookingOpen(true);
+        setIsBookingPage(true);
+        setIsPricingPage(false);
+      } else {
+        setIsBookingPage(false);
+        setIsPricingPage(isPricingRoute(window.location.pathname));
       }
 
       if (articleIdFromQuery) {
@@ -170,9 +184,6 @@ export function App() {
       const articleId = searchParams.get('article');
       const hash = window.location.hash;
 
-      // Sync pricing page state on back/forward
-      setIsPricingPage(isPricingRoute(window.location.pathname));
-
       if (hash === '#admin') {
         setIsAdminOpen(true);
       } else {
@@ -181,11 +192,13 @@ export function App() {
 
       // Handle booking route on browser back/forward navigation
       const booking = parseBookingFromUrl();
-      if (booking.isOpen) {
+      if (booking.isBooking) {
         setActiveServiceId(booking.serviceId);
-        setIsBookingOpen(true);
+        setIsBookingPage(true);
+        setIsPricingPage(false);
       } else {
-        setIsBookingOpen(false);
+        setIsBookingPage(false);
+        setIsPricingPage(isPricingRoute(window.location.pathname));
         setActiveServiceId(undefined);
       }
 
@@ -224,11 +237,13 @@ export function App() {
 
   const handleOpenBooking = (serviceId?: string) => {
     setActiveServiceId(serviceId);
-    setIsBookingOpen(true);
+    setIsBookingPage(true);
+    setIsPricingPage(false);
 
     // Clean URL without '?' - e.g. /booking or /booking/couples
-    const hasEnPrefix = window.location.pathname.startsWith('/en');
-    const langPrefix = hasEnPrefix ? '/en' : '';
+    const hasEnPrefix = window.location.pathname.startsWith('/en') || language === 'en';
+    const hasBgPrefix = window.location.pathname.startsWith('/bg');
+    const langPrefix = hasEnPrefix ? '/en' : (hasBgPrefix ? '/bg' : '');
     const serviceSegment = serviceId && serviceId !== 'all' ? `/${encodeURIComponent(serviceId)}` : '';
     const newPath = `${langPrefix}/booking${serviceSegment}`;
 
@@ -240,7 +255,8 @@ export function App() {
     const cleanHash = window.location.hash.startsWith('#book') ? '' : window.location.hash;
 
     const newUrl = `${newPath}${queryString}${cleanHash}`;
-    window.history.pushState({ booking: true, serviceId }, '', newUrl);
+    window.history.pushState({ page: 'booking', serviceId }, '', newUrl);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleNavigateToPricing = () => {
@@ -251,6 +267,7 @@ export function App() {
 
     window.history.pushState({ page: 'pricing' }, '', newUrl);
     setIsPricingPage(true);
+    setIsBookingPage(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -263,6 +280,7 @@ export function App() {
 
     window.history.pushState({ page: 'home' }, '', newUrl);
     setIsPricingPage(false);
+    setIsBookingPage(false);
 
     if (cleanHash) {
       setTimeout(() => {
@@ -277,35 +295,6 @@ export function App() {
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  };
-
-  const handleCloseBooking = () => {
-    setIsBookingOpen(false);
-    setActiveServiceId(undefined);
-
-    // Revert URL cleanly to pricing path or home path depending on where the user was
-    const hasEnPrefix = window.location.pathname.startsWith('/en');
-    const hasBgPrefix = window.location.pathname.startsWith('/bg');
-    const langPrefix = hasEnPrefix ? '/en' : (hasBgPrefix ? '/bg' : '');
-    const defaultPath = isPricingPage ? `${langPrefix}/pricing` : (langPrefix ? `${langPrefix}/` : '/');
-
-    let currentPath = window.location.pathname;
-    if (
-      currentPath.includes('/booking') ||
-      currentPath.includes('/book') ||
-      currentPath.includes('/zapazi-chas')
-    ) {
-      currentPath = defaultPath;
-    }
-
-    const searchParams = new URLSearchParams(window.location.search);
-    searchParams.delete('booking');
-    searchParams.delete('book');
-    const queryString = searchParams.toString() ? `?${searchParams.toString()}` : '';
-    const cleanHash = window.location.hash.startsWith('#book') ? '' : window.location.hash;
-
-    const newUrl = `${currentPath}${queryString}${cleanHash}`;
-    window.history.pushState(null, '', newUrl);
   };
 
   const handleSelectService = (service: ServiceItem) => {
@@ -326,13 +315,19 @@ export function App() {
       <Navbar 
         onOpenBooking={() => handleOpenBooking()} 
         isPricingPage={isPricingPage}
+        isBookingPage={isBookingPage}
         onNavigateToPricing={handleNavigateToPricing}
         onNavigateToHome={handleNavigateToHome}
       />
 
       {/* Main Content Sections */}
       <main className="flex-grow">
-        {isPricingPage ? (
+        {isBookingPage ? (
+          <BookingPage 
+            onNavigateToHome={handleNavigateToHome}
+            initialServiceId={activeServiceId}
+          />
+        ) : isPricingPage ? (
           <PricingPage 
             onOpenBooking={handleOpenBooking}
             onNavigateToHome={handleNavigateToHome}
@@ -361,6 +356,7 @@ export function App() {
       <Footer 
         onOpenAdmin={() => setIsAdminOpen(true)} 
         isPricingPage={isPricingPage}
+        isBookingPage={isBookingPage}
         onNavigateToHome={() => handleNavigateToHome()}
       />
 
@@ -368,7 +364,7 @@ export function App() {
       <div className="fixed bottom-6 right-6 z-40">
         <button
           onClick={() => handleOpenBooking()}
-          className="bg-[#676F5C] hover:bg-[#4E5848] text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-elevated flex items-center gap-2.5 transition-all duration-300 transform hover:scale-105 active:scale-95 group border border-white/20"
+          className="bg-[#676F5C] hover:bg-[#4E5848] text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-elevated flex items-center gap-2.5 transition-all duration-300 transform hover:scale-105 active:scale-95 group border border-white/20 cursor-pointer"
           aria-label={t.floatingButton}
         >
           <MessageCircle className="w-5 h-5" />
@@ -379,12 +375,6 @@ export function App() {
       </div>
 
       {/* Modals */}
-      <BookingModal
-        isOpen={isBookingOpen}
-        onClose={handleCloseBooking}
-        initialServiceId={activeServiceId}
-      />
-
       <ServiceModal
         service={selectedServiceForDetail}
         onClose={handleCloseServiceDetail}

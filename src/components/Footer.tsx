@@ -9,12 +9,14 @@ import { ViberIcon } from './ViberIcon';
 interface FooterProps {
   onOpenAdmin?: () => void;
   isPricingPage?: boolean;
+  isBookingPage?: boolean;
   onNavigateToHome?: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ 
   onOpenAdmin,
   isPricingPage = false,
+  isBookingPage = false,
   onNavigateToHome,
 }) => {
   const { t, language } = useLanguage();
@@ -24,7 +26,7 @@ export const Footer: React.FC<FooterProps> = ({
     : CONTACT_DATA.location;
 
   const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (isPricingPage && onNavigateToHome) {
+    if ((isPricingPage || isBookingPage) && onNavigateToHome) {
       e.preventDefault();
       onNavigateToHome();
     }
