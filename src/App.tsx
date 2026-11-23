@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Services } from './components/Services';
+import { Pricing } from './components/Pricing';
 import { About } from './components/About';
 import { ArticlesArch } from './components/ArticlesArch';
 import { Approach } from './components/Approach';
@@ -268,6 +269,7 @@ export function App() {
           onSelectService={handleSelectService} 
           onOpenBooking={handleOpenBooking} 
         />
+        <Pricing onOpenBooking={handleOpenBooking} />
         <About onOpenBooking={() => handleOpenBooking()} />
         <ArticlesArch 
           articles={articles}

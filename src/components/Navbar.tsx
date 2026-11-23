@@ -25,6 +25,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
   const navLinks = [
     { name: t.nav.home, href: '#hero' },
     { name: t.nav.services, href: '#services' },
+    { name: t.nav.pricing, href: '#pricing' },
     { name: t.nav.about, href: '#about' },
     { name: t.nav.articles, href: '#articles' },
     { name: t.nav.approach, href: '#approach' },

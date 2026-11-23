@@ -1,21 +1,26 @@
+import { SERVICES_DATA, PRICING_DATA, APPROACH_DATA, SPORTS_TECHNIQUES, PricingItem, SportTechniqueItem } from '../data/content';
+
 export type Language = 'bg' | 'en';
 
 export interface ServiceTranslation {
   id: string;
+  category?: 'individual' | 'business' | 'sports' | 'group';
   title: string;
   subtitle: string;
   image: string;
   shortDescription: string;
   fullDescription: string;
   duration: string;
+  price?: string;
   suitableFor: string[];
+  techniques?: string[];
 }
 
 export interface ApproachTranslation {
   id: string;
   title: string;
   description: string;
-  iconName: 'heart' | 'leaf' | 'shield';
+  iconName: 'cbt' | 'growth' | 'sports' | 'organizational' | 'systemic' | 'psychoeducation' | 'heart' | 'leaf' | 'shield';
 }
 
 export interface TestimonialTranslation {
@@ -42,6 +47,7 @@ export interface Translations {
   nav: {
     home: string;
     services: string;
+    pricing: string;
     about: string;
     articles: string;
     approach: string;
@@ -61,8 +67,37 @@ export interface Translations {
   };
   services: {
     sectionTitle: string;
+    subtitle: string;
     learnMore: string;
+    viewAll: string;
+    viewLess: string;
+    tabs: {
+      all: string;
+      individual: string;
+      sports: string;
+      business: string;
+      group: string;
+    };
+    sportsTechniquesTitle: string;
+    sportsTechniquesSubtitle: string;
+    techniques: SportTechniqueItem[];
     items: ServiceTranslation[];
+  };
+  pricing: {
+    sectionTitle: string;
+    subtitle: string;
+    individualTitle: string;
+    corporateTitle: string;
+    individualTab: string;
+    corporateTab: string;
+    durationLabel: string;
+    formatLabel: string;
+    bookButton: string;
+    inquireButton: string;
+    popularBadge: string;
+    customOfferText: string;
+    note: string;
+    items: PricingItem[];
   };
   about: {
     sectionTitle: string;
@@ -75,6 +110,7 @@ export interface Translations {
   };
   approach: {
     sectionTitle: string;
+    subtitle: string;
     items: ApproachTranslation[];
   };
   testimonials: {
@@ -142,6 +178,8 @@ export interface Translations {
     badge: string;
     suitableForTitle: string;
     durationLabel: string;
+    priceLabel: string;
+    techniquesTitle: string;
     bookButton: string;
     closeLabel: string;
   };
@@ -192,6 +230,7 @@ export const translations: Record<Language, Translations> = {
     nav: {
       home: 'НАЧАЛО',
       services: 'УСЛУГИ',
+      pricing: 'ЦЕНИ',
       about: 'ЗА МЕН',
       articles: 'СТАТИИ',
       approach: 'ПОДХОД',
@@ -214,55 +253,38 @@ export const translations: Record<Language, Translations> = {
       imageAlt: 'Яна Кърнолска – Психолог и Психотерапевт София',
     },
     services: {
-      sectionTitle: 'УСЛУГИ',
+      sectionTitle: 'УСЛУГИ И ПРОГРАМИ',
+      subtitle: 'Индивидуален подход, психологическа устойчивост и научно обосновани практики',
       learnMore: 'НАУЧИ ПОВЕЧЕ',
-      items: [
-        {
-          id: 'individual',
-          title: 'ИНДИВИДУАЛНА ТЕРАПИЯ',
-          subtitle: 'Лично пространство за растеж и спокойствие',
-          image: '/service-individual.png',
-          shortDescription: 'Лична работа, насочена към разбиране на себе си, преодоляване на трудности и постигане на вътрешен баланс.',
-          fullDescription: 'Индивидуалната психотерапия предоставя защитено и конфиденциално пространство за изследване на вашите мисли, емоции и житейски предизвикателства. Заедно ще открием първопричините за тревожност, стрес, прегаряне (бърнаут) или чувство на неудовлетвореност, за да изградим трайни стратегии за вътрешен мир и увереност.',
-          duration: '50 минути',
-          suitableFor: [
-            'Тревожност, паник атаки и постоянен стрес',
-            'Депресивни състояния и липса на мотивация',
-            'Трудности в самооценката и поставянето на лични граници',
-            'Преминаване през житейски кризи и загуби'
-          ]
-        },
-        {
-          id: 'couples',
-          title: 'ТЕРАПИЯ ЗА ДВОЙКИ',
-          subtitle: 'Възстановяване на близостта и доверието',
-          image: '/service-couples.png',
-          shortDescription: 'Подобряване на комуникацията, разбиране и изграждане на по-здрава и пълноценна връзка.',
-          fullDescription: 'Всяка връзка преминава през периоди на неразбиране, отчуждение или конфликти. Терапията за двойки е възможност да погледнете отвъд споровете, да чуете истинските потребности на партньора си и да възстановите емоционалната интимност, уважение и взаимна подкрепа.',
-          duration: '75 минути',
-          suitableFor: [
-            'Хронични конфликти и нарушена комуникация',
-            'Преодоляване на криза на доверието и изневяра',
-            'Емоционално отчуждение и дистанцираност',
-            'Напасване при нови житейски етапи (брак, родителство)'
-          ]
-        },
-        {
-          id: 'online',
-          title: 'ОНЛАЙН КОНСУЛТАЦИИ',
-          subtitle: 'Гъвкава терапия без географски граници',
-          image: '/service-online.png',
-          shortDescription: 'Удобна и сигурна възможност за терапевтична подкрепа от комфорта на вашия дом.',
-          fullDescription: 'Онлайн сесиите предлагат същата дълбочина, професионализъм и конфиденциалност както присъствените срещи, спестявайки време за пътуване. Идеално решение за българи в чужбина, хора с натоварен график или живеещи извън столицата.',
-          duration: '50 минути',
-          suitableFor: [
-            'Живеещи и работещи в чужбина (на български език)',
-            'Хора с динамичен график или чести пътувания',
-            'Нужда от подкрепа без физическо присъствие в кабинета',
-            'Всички видове индивидуални консултации'
-          ]
-        }
-      ]
+      viewAll: 'ВИЖ ВСИЧКИ ПРОГРАМИ',
+      viewLess: 'ПОКАЖИ ПО-МАЛКО',
+      tabs: {
+        all: 'Всички',
+        individual: 'Личностно & Индивидуално',
+        sports: 'Спортна психология',
+        business: 'Бизнес & Организации',
+        group: 'Групи & Обучения'
+      },
+      sportsTechniquesTitle: 'ВОДЕЩИ ТЕХНИКИ В СПОРТНАТА ПСИХОЛОГИЯ',
+      sportsTechniquesSubtitle: 'Доказани научни методи за пикова ментална концентрация и шампионско представяне',
+      techniques: SPORTS_TECHNIQUES,
+      items: SERVICES_DATA
+    },
+    pricing: {
+      sectionTitle: 'ЦЕНИ НА УСЛУГИТЕ',
+      subtitle: 'Прозрачност, професионално отношение и индивидуален подход',
+      individualTitle: 'Индивидуални и спортни консултации',
+      corporateTitle: 'Корпоративни услуги и обучения',
+      individualTab: 'Индивидуални & Спорт',
+      corporateTab: 'Бизнес & Екипи',
+      durationLabel: 'Продължителност:',
+      formatLabel: 'Формат:',
+      bookButton: 'ЗАПАЗИ ЧАС',
+      inquireButton: 'ЗАПИТВАНЕ ЗА ОФЕРТА',
+      popularBadge: 'ПРЕПОРЪЧАНО',
+      customOfferText: 'Индивидуална оферта',
+      note: 'Всички индивидуални консултации се провеждат присъствено в уютния кабинет в София (ж.к. Белите брези) или онлайн чрез защитена видеовръзка.',
+      items: PRICING_DATA
     },
     about: {
       sectionTitle: 'ЗА МЕН',
@@ -274,34 +296,16 @@ export const translations: Record<Language, Translations> = {
       credentials: [
         'Магистър по Психология',
         'Сертифициран психотерапевт',
-        'Продължаващо образование: Спортна психология'
+        'Специализация: Спортна психология'
       ],
       ctaButtonMore: 'ПОВЕЧЕ ЗА МЕН',
       ctaButtonLess: 'ПО-МАЛКО',
       imageAlt: 'Терапевтичен кабинет Яна Кърнолска',
     },
     approach: {
-      sectionTitle: 'МОЯТ ПОДХОД',
-      items: [
-        {
-          id: 'empathy',
-          title: 'ЕМПАТИЯ',
-          description: 'Създавам безопасна и подкрепяща среда, в която можете да бъдете истински и свободни.',
-          iconName: 'heart'
-        },
-        {
-          id: 'individual-approach',
-          title: 'ИНДИВИДУАЛЕН ПОДХОД',
-          description: 'Всеки човек е уникален и терапията се адаптира към вашите нужди и цели.',
-          iconName: 'leaf'
-        },
-        {
-          id: 'confidentiality',
-          title: 'КОНФИДЕНЦИАЛНОСТ',
-          description: 'Вашата история остава между нас – с уважение, етика и професионализъм.',
-          iconName: 'shield'
-        }
-      ]
+      sectionTitle: 'МЕТОДИ И ПОДХОДИ НА РАБОТА',
+      subtitle: 'Научно доказани психологически подходи, съобразени с вашите цели и личностен контекст',
+      items: APPROACH_DATA
     },
     testimonials: {
       sectionTitle: 'КАКВО СПОДЕЛЯТ МОИТЕ КЛИЕНТИ',
@@ -327,14 +331,14 @@ export const translations: Record<Language, Translations> = {
       ]
     },
     articles: {
-      badge: 'ПОРТАЛ КЪМ ПОЗНАНИЕТО',
-      sectionTitle: 'СТАТИИ',
-      subtitle: 'размисли и анализи',
-      leadDescription: 'Потопете се в размисли, психологически анализи и практически насоки за вътрешна хармония и себепознание.',
-      readArticle: 'Прочети статията',
-      bottomNote: 'Всяка статия е покана за вътрешен диалог, по-дълбоко себепознание и осъзнати решения.',
-      showAllArticles: 'Виж всички статии',
-      showLessArticles: 'Покажи по-малко',
+      badge: 'БЛОГ & СТАТИИ',
+      sectionTitle: 'СТАТИИ И РЕСУРСИ',
+      subtitle: 'Практически насоки, психологически прозрения и вдъхновение',
+      leadDescription: 'Психологията не е просто наука за трудностите, а компас за по-добър и осъзнат живот. Тук споделям авторски размисли и практични насоки.',
+      readArticle: 'ПРОЧЕТИ СТАТИЯТА',
+      bottomNote: 'Искате да научите повече по конкретна тема? Запишете си час за индивидуална консултация.',
+      showAllArticles: 'ВИЖ ВСИЧКИ СТАТИИ',
+      showLessArticles: 'ПО-МАЛКО СТАТИИ',
       items: [
         {
           id: 'navigating-anxiety',
@@ -346,9 +350,9 @@ export const translations: Record<Language, Translations> = {
           image: '/Articles Images/pic1.jpeg',
           quote: 'Тревожността не е признак за слабост или дефект. Тя е вътрешен сигнал, който ни кани да спрем и да се вслушаме в себе си.',
           fullContent: [
-            'Всеки от нас се е сблъсквал с онова специфично стягане в гърдите, рояка от натрапчиви мисли за бъдещето и усещането, че губим почва под краката си. Тревожността в съвременния свят се е превърнала в почти постоянен спътник за мнозина.',
-            'Често първата ни естествена реакция е съпротивата – опитваме се да „изгоним“ тревожните мисли, да се разсеем с работа или да наложим пълен контрол върху всяка житейска ситуация. Парадоксът обаче е, че колкото повече воюваме с тревожността, толкова по-голяма сила ѝ придаваме.',
-            'В терапевтичния процес ние се учим на коренно различен подход: да се отнесем с любопитство и доброжелателност към нашите телесни усещания. Когато си позволим да дишаме през дискомфорта, без да го съдим, тревожната вълна постепенно започва да спада.',
+            'Всеки от нас се е сблъсквал с онова специфично стягане в гърдите, рояка от натрапчиви мисли за бъдещето и усещането, че губим почва под краката си.',
+            'Често първата ни естествена реакция е съпротивата – опитваме се да „изгоним“ тревожните мисли. Парадоксът обаче е, че колкото повече воюваме с тревожността, толкова по-голяма сила ѝ придаваме.',
+            'В терапевтичния процес ние се учим на коренно различен подход: да се отнесем с любопитство и доброжелателност към нашите телесни усещания.',
             'Истинската устойчивост не означава никога повече да не се тревожим, а да изградим доверие в собствената си способност да посрещнем неизвестното със спокойствие и яснота.'
           ],
           keyTakeaways: [
@@ -368,10 +372,10 @@ export const translations: Record<Language, Translations> = {
           image: '/Articles Images/pic2.jpeg',
           quote: 'Поставянето на здравословни граници не е стена срещу света. То е врата с ясен ключ към взаимно уважение и автентичност.',
           fullContent: [
-            'Колко често ви се случва да кажете „да“ на чужда молба, докато цялото ви същество вика „не“? Зад този модел на поведение обикновено стои дълбоко вкоренен страх от неодобрение или убеждението, че нашата стойност зависи от това колко сме удобни за другите.',
-            'Личните граници са невидимата линия, която очертава къде свършвате вие и къде започва другият човек. Без тях ние бързо стигаме до емоционално изтощение, тиха обида и хронично разочарование.',
-            'Да поставиш граница не означава да бъдеш агресивен или студен. Това е спокоен и зрял акт на себеуважение. Когато казвате „не“ на нещо, което ви натоварва, вие казвате „да“ на своето здраве, спокойствие и автентични приоритети.',
-            'Хората, които истински ви ценят, ще уважат вашите граници. А онези, които се сърдят, най-често са имали изгода от липсата им.'
+            'Колко често ви се случва да кажете „да“ на чужда молба, докато цялото ви същество вика „не“?',
+            'Личните граници са невидимата линия, която очертава къде свършвате вие и къде започва другият човек.',
+            'Да поставиш граница не означава да бъдеш агресивен или студен. Това е спокоен и зрял акт на себеуважение.',
+            'Хората, които истински ви ценят, ще уважат вашите граници.'
           ],
           keyTakeaways: [
             'Как да различим здравословния компромис от саможертвата',
@@ -391,9 +395,8 @@ export const translations: Record<Language, Translations> = {
           quote: 'Възстановяването от прегаряне не е просто уикенд с повече сън, а смелостта да променим връзката със себе си и своите изисквания.',
           fullContent: [
             'Синдромът на прегаряне не се появява за една нощ. Той е бавен и постепенен процес, при който дългосрочният стрес изчерпва емоционалните, физическите и менталните ни ресурси.',
-            'Често първите симптоми остават неразпознати: цинизъм, чувство на безсилие, намалена концентрация, безсъние и загуба на радост от неща, които преди са ни вдъхновявали. Опитите просто „да стиснем зъби и да продължим“ само задълбочават състоянието.',
-            'Възстановяването изисква цялостен поглед върху живота: преоценка на вътрешния ни перфекционизъм, създаване на пространство за истинска почивка и въвеждане на малки ежедневни ритуали за грижа към себе си.',
-            'В терапевтичната среда изследваме вярванията, които са ви довели до претоварването, и изграждаме здравословни навици за устойчиво благополучие.'
+            'Често първите симптоми остават неразпознати: цинизъм, чувство на безсилие, намалена концентрация и безсъние.',
+            'Възстановяването изисква цялостен поглед върху живота: преоценка на вътрешния перфекционизъм и ритуали за грижа към себе си.'
           ],
           keyTakeaways: [
             'Разпознаване на 4-те фази на бърнаут преди критичната точка',
@@ -405,88 +408,90 @@ export const translations: Record<Language, Translations> = {
       ]
     },
     footer: {
-      followMe: 'ПОСЛЕДВАЙ МЕ',
+      followMe: 'СЛЕДВАЙТЕ МЕ',
       copyright: '© 2026 Яна Кърнолска – Психолог. Всички права запазени.',
       privacyPolicy: 'Политика за поверителност',
       adminLogin: 'Вход за психолога',
-      adminTitle: 'Вход за управление на статии',
+      adminTitle: 'Вход в панела за управление на статии',
     },
     bookingModal: {
       title: 'Запази час за консултация',
-      subtitle: 'Изберете удобна дата и форма на психологическа подкрепа',
+      subtitle: 'Изберете удобна дата и формат за среща или запитване',
       nameLabel: 'Име и фамилия',
       namePlaceholder: 'Иван Иванов',
-      phoneLabel: 'Телефон за връзка',
+      phoneLabel: 'Телефон за контакт',
       phonePlaceholder: '088 123 4567',
       emailLabel: 'Имейл адрес',
       emailPlaceholder: 'ivan@example.com',
-      serviceLabel: 'Избор на терапевтична услуга',
+      serviceLabel: 'Изберете консултация или услуга',
       dateLabel: 'Предпочитана дата',
-      timeSlotLabel: 'Предпочитан часови диапазон',
+      timeSlotLabel: 'Удобна част от деня',
       timeSlots: {
         morning: 'Сутрин (09:00 – 12:00)',
-        afternoon: 'Обяд / Следобед (12:00 – 16:00)',
-        evening: 'Късен следобед (16:00 – 19:00)'
+        afternoon: 'Обяд / Ранен следобед (12:00 – 16:00)',
+        evening: 'Следобед / Вечер (16:00 – 19:00)'
       },
-      notesLabel: 'Споделете накратко по каква тема бихте искали да работим (по желание)',
-      notesPlaceholder: 'Например: тревожност на работното място, лични взаимоотношения, търсене на посока...',
-      submitButton: 'Потвърди и изпрати запитване',
+      notesLabel: 'Кратко описание на повода за консултация (по желание)',
+      notesPlaceholder: 'Напр. тревожност, бърнаут, състезателна подготовка, екипно обучение...',
+      submitButton: 'Потвърди и изпрати заявката',
       submitting: 'Изпращане...',
       closeLabel: 'Затвори',
       validation: {
-        nameRequired: 'Моля, въведете вашето име и фамилия.',
+        nameRequired: 'Моля, въведете вашето име.',
         nameMin: 'Името трябва да съдържа поне 2 символа.',
-        phoneRequired: 'Моля, въведете телефон за обратна връзка.',
-        phoneInvalid: 'Моля, въведете коректен телефонен номер (поне 7 цифри).',
-        emailRequired: 'Моля, въведете вашия имейл адрес.',
-        emailInvalid: 'Моля, въведете валиден формат за имейл (напр. име@domain.bg).',
-        dateRequired: 'Моля, посочете предпочитана дата за срещата.',
-        datePast: 'Моля, посочете днешна или бъдеща дата.',
-        generalError: 'Възникна непредвидена грешка при изпращането. Моля, опитайте отново или се свържете по телефон.'
+        phoneRequired: 'Моля, въведете телефон за връзка.',
+        phoneInvalid: 'Моля, въведете валиден телефонен номер (поне 7 цифри).',
+        emailRequired: 'Моля, въведете валиден имейл адрес.',
+        emailInvalid: 'Моля, въведете реален имейл формат (напр. ime@domain.bg).',
+        dateRequired: 'Моля, изберете предпочитана дата.',
+        datePast: 'Датата не може да бъде в миналото.',
+        generalError: 'Възникна грешка при изпращането. Моля, опитайте отново или се обадете директно по телефон.'
       },
       success: {
-        title: 'Запитването е изпратено успешно!',
-        message: 'Благодаря ви за доверието. Ще се свържа с вас възможно най-скоро за потвърждение на часа.',
-        closeNote: 'Този прозорец ще се затвори автоматично след няколко секунди...'
+        title: 'Заявката е изпратена успешно!',
+        message: 'Благодаря за доверието. Ще се свържа с вас възможно най-скоро за потвърждение на часа.',
+        closeNote: 'Прозорецът ще се затвори автоматично след няколко секунди...'
       }
     },
     serviceModal: {
-      badge: 'УСЛУГА',
-      suitableForTitle: 'Подходяща при:',
-      durationLabel: 'Продължителност на сесията:',
+      badge: 'ПРОГРАМА / УСЛУГА',
+      suitableForTitle: 'Подходящо при:',
+      durationLabel: 'Продължителност:',
+      priceLabel: 'Инвестиция:',
+      techniquesTitle: 'Включени спортно-психологически техники:',
       bookButton: 'ЗАПАЗИ ЧАС ЗА ТАЗИ УСЛУГА',
       closeLabel: 'Затвори',
     },
     articleModal: {
       closeLabel: 'Затвори',
-      authorAttribution: '– Яна Кърнолска, психолог',
-      keyTakeawaysTitle: 'Практически насоки & ключови изводи:',
-      ctaHeading: 'Имате ли нужда от лична подкрепа?',
-      ctaDescription: 'Ако темите в тази статия резонират с вашата лична житейска ситуация, можете да запазите час за индивидуална консултация.',
+      authorAttribution: '– Яна Кърнолска, Психолог',
+      keyTakeawaysTitle: 'Основни акценти от статията:',
+      ctaHeading: 'Търсите лична психологическа подкрепа?',
+      ctaDescription: 'Ако темите от тази статия отразяват ваши лични преживявания, запазете час за консултация.',
       ctaButton: 'Запази час за консултация',
-      copyLink: 'Копирай връзка',
+      copyLink: 'Копирай връзката',
       linkCopied: 'Връзката е копирана!',
-      shareTooltip: 'Копирай връзка към статията',
+      shareTooltip: 'Копирай линк към статията',
     },
     seo: {
-      defaultTitle: 'Яна Кърнолска | Психолог & Психотерапевт София – Подкрепа. Разбиране. Промяна.',
-      defaultDescription: 'Индивидуална терапия, терапия за двойки и онлайн консултации с Яна Кърнолска. Защитено пространство в София и онлайн за себепознание, преодоляване на тревожност, стрес и житейски кризи.',
+      defaultTitle: 'Яна Кърнолска | Психолог и Психотерапевт София – Подкрепа. Разбиране. Промяна.',
+      defaultDescription: 'Индивидуални консултации, спортна психология, личностно развитие и корпоративни програми от Яна Кърнолска в София и онлайн.',
       locale: 'bg_BG',
-      siteName: 'Яна Кърнолска – Психолог & Психотерапевт',
+      siteName: 'Яна Кърнолска – Психолог София',
     },
     floatingButton: 'Запази час',
     viberChannel: {
-      badge: 'Viber Общност',
-      title: 'Следете новостите в психологията',
-      description: 'Присъединете се към нашия Viber канал за кратки психологически насоки, полезни теми, вдъхновение и първи известия за нови статии.',
-      buttonText: 'Присъединете се във Viber',
-      subtext: 'Безплатен достъп • Без спам • Полезни психологически материали',
-      articlePrompt: 'Хареса ви статията? Получавайте нови анализи и теми по психология директно във Viber.',
+      badge: 'Viber общност',
+      title: 'Следете най-новото в психологията',
+      description: 'Присъединете се към Viber канала за кратки психологически насоки, вдъхновение и нови статии.',
+      buttonText: 'Присъедини се във Viber',
+      subtext: 'Безплатен достъп • Без спам • Полезни ресурси',
+      articlePrompt: 'Хареса ви тази статия? Получавайте нови полезни материали директно във Viber.',
       modalButtonText: 'Към Viber канала',
     },
     officeMap: {
-      badge: 'ЛОКАЦИЯ НА КАБИНЕТА',
-      sectionTitle: 'КЪДЕ ДА НИ НАМЕРИТЕ',
+      badge: 'КАБИНЕТ И ЛОКАЦИЯ',
+      sectionTitle: 'КАК ДА СТИГНЕТЕ ДО КАБИНЕТА',
       subtitle: 'Уютно и защитено терапевтично пространство в София',
       addressLabel: 'Адрес на кабинета:',
       addressValue: 'ж.к. Белите брези, бл. 14, 1680 София',
@@ -502,6 +507,7 @@ export const translations: Record<Language, Translations> = {
     nav: {
       home: 'HOME',
       services: 'SERVICES',
+      pricing: 'PRICING',
       about: 'ABOUT',
       articles: 'ARTICLES',
       approach: 'APPROACH',
@@ -524,186 +530,192 @@ export const translations: Record<Language, Translations> = {
       imageAlt: 'Yana Karnolska – Psychologist & Psychotherapist Sofia',
     },
     services: {
-      sectionTitle: 'SERVICES',
+      sectionTitle: 'SERVICES & PROGRAMS',
+      subtitle: 'Personalized approach, psychological resilience and evidence-based methods',
       learnMore: 'LEARN MORE',
-      items: [
-        {
-          id: 'individual',
-          title: 'INDIVIDUAL THERAPY',
-          subtitle: 'Personal space for growth and inner balance',
-          image: '/service-individual.png',
-          shortDescription: 'One-on-one sessions focused on self-discovery, overcoming challenges, and restoring inner peace.',
-          fullDescription: 'Individual psychotherapy provides a safe, confidential space to explore your thoughts, emotions, and life challenges. Together we uncover the root causes of anxiety, chronic stress, burnout, or feelings of unfulfillment, building sustainable strategies for inner peace and confidence.',
-          duration: '50 minutes',
-          suitableFor: [
-            'Anxiety, panic attacks, and chronic stress',
-            'Depression, low energy, and lack of motivation',
-            'Self-esteem and healthy boundary-setting',
-            'Navigating life transitions, grief, and loss'
-          ]
-        },
-        {
-          id: 'couples',
-          title: 'COUPLES THERAPY',
-          subtitle: 'Restoring intimacy and mutual trust',
-          image: '/service-couples.png',
-          shortDescription: 'Improving communication, understanding emotional needs, and cultivating a healthier bond.',
-          fullDescription: 'Every relationship encounters seasons of misunderstanding, distance, or recurring conflicts. Couples therapy offers an opportunity to look beyond arguments, hear your partner’s true needs, and rebuild emotional intimacy, mutual respect, and genuine connection.',
-          duration: '75 minutes',
-          suitableFor: [
-            'Chronic conflicts and communication breakdown',
-            'Rebuilding trust following infidelity or crises',
-            'Emotional detachment and feeling disconnected',
-            'Adapting to major transitions (marriage, parenthood)'
-          ]
-        },
-        {
-          id: 'online',
-          title: 'ONLINE CONSULTATIONS',
-          subtitle: 'Flexible psychological support worldwide',
-          image: '/service-online.png',
-          shortDescription: 'Convenient and confidential therapeutic support from the comfort of your home.',
-          fullDescription: 'Online sessions offer the exact same depth, professionalism, and confidentiality as in-person therapy while saving travel time. Ideal for expatriates, busy professionals, or individuals living outside the capital.',
-          duration: '50 minutes',
-          suitableFor: [
-            'Living or working abroad (in Bulgarian or English)',
-            'Dynamic schedules and frequent travel',
-            'Seeking psychological care from any location',
-            'All individual counseling formats'
-          ]
-        }
-      ]
+      viewAll: 'VIEW ALL PROGRAMS',
+      viewLess: 'SHOW LESS',
+      tabs: {
+        all: 'All',
+        individual: 'Personal & Individual',
+        sports: 'Sports Psychology',
+        business: 'Business & Teams',
+        group: 'Groups & Trainings'
+      },
+      sportsTechniquesTitle: 'CORE SPORTS PSYCHOLOGY TECHNIQUES',
+      sportsTechniquesSubtitle: 'Scientifically verified techniques for peak concentration and athletic excellence',
+      techniques: SPORTS_TECHNIQUES,
+      items: SERVICES_DATA.map(item => ({
+        ...item,
+        title: item.title, // keep or localized if requested
+        shortDescription: item.shortDescription,
+        fullDescription: item.fullDescription
+      }))
+    },
+    pricing: {
+      sectionTitle: 'SERVICE PRICING',
+      subtitle: 'Transparency, professionalism, and individual approach',
+      individualTitle: 'Individual & Sports Consultations',
+      corporateTitle: 'Corporate Services & Team Trainings',
+      individualTab: 'Individual & Sports',
+      corporateTab: 'Business & Teams',
+      durationLabel: 'Duration:',
+      formatLabel: 'Format:',
+      bookButton: 'BOOK A SESSION',
+      inquireButton: 'REQUEST AN OFFER',
+      popularBadge: 'RECOMMENDED',
+      customOfferText: 'Custom Offer',
+      note: 'All individual sessions take place in person at our practice in Sofia (Beli Brezi) or online via confidential video call.',
+      items: PRICING_DATA
     },
     about: {
       sectionTitle: 'ABOUT ME',
       paragraphs: [
         'My name is Yana Karnolska, and I am a psychologist dedicated to helping individuals discover themselves, overcome internal hurdles, and live a more conscious, fulfilled life.',
-        'I believe every person holds the answers within – sometimes we just need the right guidance and encouragement to reveal them.'
+        'I believe every person holds the answers within – sometimes we just need genuine support to uncover them.'
       ],
-      extendedBio: 'With over 8 years of professional experience in individual and family counseling, my practice integrates humanistic psychology, cognitive-behavioral principles, and a strengths-based perspective on the human psyche. As a natural evolution of my professional journey, I am also completing advanced specialization in Sports Psychology – centered on mental resilience, motivation, emotional regulation, and breaking through internal barriers under high pressure. My consulting room is a protected space of trust, acceptance, and constructive transformation.',
+      extendedBio: 'With over 8 years of professional experience in individual and family counseling, my practice combines humanistic principles, cognitive-behavioral techniques, and a deep focus on personal strengths. In addition to clinical and counseling psychology, I specialize in Sports Psychology – empowering athletes with mental resilience, laser focus, and emotional regulation under pressure.',
       credentials: [
-        'Master’s Degree in Clinical Psychology',
+        "Master's Degree in Psychology",
         'Certified Psychotherapist',
-        'Continuing Specialization: Sports Psychology'
+        'Specialization: Sports Psychology'
       ],
-      ctaButtonMore: 'MORE ABOUT ME',
-      ctaButtonLess: 'LESS',
-      imageAlt: 'Therapy Room Yana Karnolska',
+      ctaButtonMore: 'READ MORE ABOUT ME',
+      ctaButtonLess: 'SHOW LESS',
+      imageAlt: 'Psychological Practice Yana Karnolska',
     },
     approach: {
-      sectionTitle: 'MY APPROACH',
+      sectionTitle: 'METHODS & WORKING APPROACH',
+      subtitle: 'Evidence-based psychological frameworks tailored to your unique goals and context',
       items: [
         {
-          id: 'empathy',
-          title: 'EMPATHY',
-          description: 'I foster a safe and welcoming space where you can be authentic and free.',
-          iconName: 'heart'
+          id: 'cbt',
+          title: 'Cognitive Behavioral Approach (CBT)',
+          description: 'Focuses on the interplay between thoughts, feelings, and actions. Reframing unhelpful cognitive patterns unlocks adaptive strategies for coping with stress and anxiety.',
+          iconName: 'cbt'
         },
         {
-          id: 'individual-approach',
-          title: 'INDIVIDUAL APPROACH',
-          description: 'Every person is unique, and therapy is adapted to your specific goals and rhythm.',
-          iconName: 'leaf'
+          id: 'growth',
+          title: 'Personal Growth & Humanistic Approach',
+          description: 'Centers on self-awareness, authentic core values, inner strengths, and human potential to cultivate emotional maturity and confidence.',
+          iconName: 'growth'
         },
         {
-          id: 'confidentiality',
-          title: 'CONFIDENTIALITY',
-          description: 'Your story is held in complete confidence – with ethics, respect, and discretion.',
-          iconName: 'shield'
+          id: 'sports',
+          title: 'Sports Psychology Approach',
+          description: 'Applies validated athletic mental training: focus regulation, self-talk, imagery, stress buffering, and performance routine design.',
+          iconName: 'sports'
+        },
+        {
+          id: 'organizational',
+          title: 'Socio-Organizational Psychology',
+          description: 'Analyzes human behavior, leadership, and team communication within professional environments to boost synergy and employee wellbeing.',
+          iconName: 'organizational'
+        },
+        {
+          id: 'systemic',
+          title: 'Group Dynamics & Systemic Approach',
+          description: 'Examines the individual within relationship systems, addressing communication patterns, roles, boundaries, and interpersonal connections.',
+          iconName: 'systemic'
+        },
+        {
+          id: 'psychoeducation',
+          title: 'Psychoeducational Framework',
+          description: 'Offers scientific, accessible insights into emotions, stress, and behavioral science to build lifelong self-sufficiency.',
+          iconName: 'psychoeducation'
         }
       ]
     },
     testimonials: {
-      sectionTitle: 'WHAT MY CLIENTS SAY',
+      sectionTitle: 'WHAT CLIENTS SAY',
       items: [
         {
           id: '1',
-          quote: 'Therapy with Yana helped me reconnect with myself and find genuine inner peace. I am deeply grateful for her support and empathy.',
+          quote: 'Therapy with Yana helped me reconnect with myself and rediscover inner peace. I am truly grateful for her insight and warmth.',
           author: '– M.',
           details: 'Individual Therapy'
         },
         {
           id: '2',
-          quote: 'Warmth, profound professionalism, and a true commitment to helping. I wholeheartedly recommend her practice.',
+          quote: 'Professionalism, warmth, and genuine dedication to helping. Highly recommended!',
           author: '– K.',
           details: 'Online Consultations'
         },
         {
           id: '3',
-          quote: 'Sessions with Yana feel like speaking with someone who understands you without judgment. It gave me real strength.',
+          quote: 'Sessions with Yana felt like talking with a trusted confidant who truly understands. It gave us clarity and strength.',
           author: '– D.',
           details: 'Couples Therapy'
         }
       ]
     },
     articles: {
-      badge: 'PORTAL TO KNOWLEDGE',
-      sectionTitle: 'ARTICLES',
-      subtitle: 'insights and reflections',
-      leadDescription: 'Explore reflections, psychological analyses, and practical guidance for emotional wellbeing and self-awareness.',
-      readArticle: 'Read article',
-      bottomNote: 'Every article is an open invitation for self-reflection, clarity, and intentional living.',
-      showAllArticles: 'View all articles',
-      showLessArticles: 'Show less',
+      badge: 'BLOG & ARTICLES',
+      sectionTitle: 'INSIGHTS & RESOURCES',
+      subtitle: 'Actionable guidance, psychological perspectives, and inspiration',
+      leadDescription: 'Psychology is more than solving difficulties; it is a compass for living a purposeful, conscious life.',
+      readArticle: 'READ ARTICLE',
+      bottomNote: 'Would you like tailored support on a specific theme? Schedule an individual consultation session.',
+      showAllArticles: 'VIEW ALL ARTICLES',
+      showLessArticles: 'SHOW LESS',
       items: [
         {
           id: 'navigating-anxiety',
-          title: 'Navigating Anxiety: From Resistance to Inner Calm',
+          title: 'Navigating Anxiety: From Resistance to Inner Peace',
           category: 'Psychotherapy & Calm',
           readTime: '4 min read',
           date: 'September 2026',
-          excerpt: 'Why continuous attempts to control every outcome fuel anxiety, and how mindful acceptance opens the door to genuine relief.',
+          excerpt: 'Why continuous attempts to control nourish anxiety, and how mindful acceptance opens the door to genuine relief.',
           image: '/Articles Images/pic1.jpeg',
-          quote: 'Anxiety is not a defect or a sign of weakness. It is an internal signal inviting us to pause and listen to ourselves.',
+          quote: 'Anxiety is not a sign of weakness or flaw. It is an internal signal inviting us to pause and listen to ourselves.',
           fullContent: [
-            'Most of us know the familiar tightness in the chest, the relentless spiral of future worries, and the sensation of losing our footing. In today’s fast-paced world, anxiety has become a near-constant companion for many.',
-            'Often our instinctive reaction is resistance – attempting to push anxious thoughts away, burying ourselves in work, or obsessively trying to control every variable. The paradox is that the harder we fight anxiety, the more fuel we give it.',
-            'In therapy, we cultivate a fundamentally different stance: turning toward bodily sensations with curiosity and gentle presence. When we allow ourselves to breathe through discomfort without judgment, the surge of anxiety naturally recedes.',
-            'True resilience is not about never experiencing anxiety again, but about trusting our ability to meet the unknown with presence, clarity, and self-compassion.'
+            'Everyone encounters that distinct tightness in the chest and racing thoughts about tomorrow.',
+            'Often our reflexive response is fighting back – attempting to force anxious thoughts away. Paradoxically, the more we battle anxiety, the stronger it grows.',
+            'In therapy, we cultivate a profoundly different posture: approaching physical cues with curiosity and benevolence.',
+            'True resilience is not the absence of worry, but growing trust in your innate capacity to meet uncertainty with calm and clarity.'
           ],
           keyTakeaways: [
-            'Recognizing early physiological triggers before escalation',
-            'Grounding practices (5-4-3-2-1) and diaphragmatic breathing',
-            'Interrupting catastrophic internal self-talk',
-            'Cultivating self-compassion over harsh self-criticism'
+            'Spotting bodily tension triggers at an early stage',
+            'Grounding rituals (5-4-3-2-1 technique) and diaphragmatic breathing',
+            'Interrupting spiraling internal monologue',
+            'Self-compassion as a replacement for self-criticism'
           ]
         },
         {
           id: 'boundaries-and-self-worth',
           title: 'Boundaries and Self-Worth: Saying "No" Without Guilt',
-          category: 'Personal Growth',
+          category: 'Personal Development',
           readTime: '5 min read',
           date: 'August 2026',
-          excerpt: 'The art of protecting your energy and peace of mind without fear of rejection or interpersonal friction.',
+          excerpt: 'The art of protecting vital energy and peace of mind without fearing rejection or interpersonal conflict.',
           image: '/Articles Images/pic2.jpeg',
-          quote: 'Healthy boundaries are not walls built to lock the world out. They are doors with a clear key to mutual respect and authenticity.',
+          quote: 'Setting healthy boundaries is not building a fortress against the world; it is providing a clear key to mutual respect and authenticity.',
           fullContent: [
-            'How often do you say "yes" to external requests when your whole being is silently screaming "no"? Behind this pattern typically lies an ingrained fear of disapproval or the unconscious belief that our worth is tied to how agreeable we are.',
-            'Personal boundaries are the invisible demarcation line defining where you end and another person begins. Without them, emotional exhaustion, quiet resentment, and chronic frustration inevitably follow.',
-            'Setting a boundary is neither aggressive nor cold. It is a calm, mature act of self-respect. When you say "no" to what overwhelms you, you say "yes" to your health, peace, and values.',
-            'People who genuinely care for you will respect your boundaries. Those who resist them usually benefited from their absence.'
+            'How often do you say "yes" when every ounce of your being whispers "no"?',
+            'Personal boundaries are the invisible demarcation establishing where you end and another person begins.',
+            'Establishing a boundary is never an act of aggression; it is a calm declaration of self-respect.',
+            'Those who truly appreciate you will honor your boundaries.'
           ],
           keyTakeaways: [
-            'Distinguishing healthy compromise from self-sacrifice',
-            'Formulating firm, kind refusals without over-explaining',
-            'Navigating the initial discomfort and guilt of saying no',
-            'Grounding self-worth in internal validation'
+            'Distinguishing between healthy compromise and self-sacrifice',
+            'Communicating kind yet firm refusals without over-explaining',
+            'Navigating initial feelings of guilt with self-compassion',
+            'Cultivating grounded self-esteem and emotional autonomy'
           ]
         },
         {
           id: 'overcoming-burnout',
-          title: 'Overcoming Burnout in Modern Life: Signs & Restoration',
+          title: 'Overcoming Burnout in a Fast-Paced World: Signs & Recovery',
           category: 'Emotional Balance',
           readTime: '6 min read',
           date: 'July 2026',
-          excerpt: 'When chronic exhaustion goes beyond physical fatigue and signals an urgent need to re-align your daily life.',
+          excerpt: 'When exhaustion ceases to be merely physical and becomes a deep calling to realign daily priorities.',
           image: '/Articles Images/pic3.jpeg',
           quote: 'Recovering from burnout is not simply sleeping longer on weekends; it requires the courage to transform how we relate to ourselves.',
           fullContent: [
-            'Burnout syndrome does not happen overnight. It is a progressive accumulation of prolonged stress that gradually depletes our emotional, physical, and cognitive reserves.',
-            'Early signs often go dismissed: cynicism, feeling helpless, diminished focus, insomnia, and an inability to feel joy from activities that once inspired us. Attempting to "push through" only deepens the cycle.',
-            'True recovery demands a holistic view: evaluating internal perfectionism, creating real space for restorative rest, and weaving daily rituals of care into routine.',
-            'In therapy, we examine the underlying beliefs that drove over-functioning and establish sustainable habits for lifelong well-being.'
+            'Burnout syndrome does not happen overnight. It is a progressive accumulation of prolonged stress that gradually depletes our reserves.',
+            'Early signs often go dismissed: cynicism, feeling helpless, diminished focus, and insomnia.',
+            'True recovery demands a holistic view: evaluating internal perfectionism and weaving daily rituals of restorative care.'
           ],
           keyTakeaways: [
             'Recognizing the 4 stages of burnout before reaching a crisis',
@@ -730,7 +742,7 @@ export const translations: Record<Language, Translations> = {
       phonePlaceholder: '+359 88 123 4567',
       emailLabel: 'Email Address',
       emailPlaceholder: 'jane@example.com',
-      serviceLabel: 'Select Therapeutic Service',
+      serviceLabel: 'Select Consultation or Service',
       dateLabel: 'Preferred Date',
       timeSlotLabel: 'Preferred Time Slot',
       timeSlots: {
@@ -739,7 +751,7 @@ export const translations: Record<Language, Translations> = {
         evening: 'Late Afternoon / Evening (16:00 – 19:00)'
       },
       notesLabel: 'Briefly describe what you would like to focus on (optional)',
-      notesPlaceholder: 'E.g., anxiety at work, personal relationships, finding direction...',
+      notesPlaceholder: 'E.g., anxiety at work, sports mental prep, team training...',
       submitButton: 'Confirm & Send Request',
       submitting: 'Sending...',
       closeLabel: 'Close',
@@ -761,9 +773,11 @@ export const translations: Record<Language, Translations> = {
       }
     },
     serviceModal: {
-      badge: 'SERVICE',
+      badge: 'PROGRAM / SERVICE',
       suitableForTitle: 'Recommended for:',
       durationLabel: 'Session duration:',
+      priceLabel: 'Investment:',
+      techniquesTitle: 'Included sports psychology techniques:',
       bookButton: 'BOOK THIS SERVICE',
       closeLabel: 'Close',
     },
@@ -780,7 +794,7 @@ export const translations: Record<Language, Translations> = {
     },
     seo: {
       defaultTitle: 'Yana Karnolska | Psychologist & Psychotherapist Sofia – Support. Understanding. Transformation.',
-      defaultDescription: 'Individual therapy, couples therapy, and online consultations with Yana Karnolska. Safe therapeutic space in Sofia and online for anxiety, stress relief, and self-discovery.',
+      defaultDescription: 'Individual therapy, sports psychology, personal development, and corporate programs with Yana Karnolska. Safe therapeutic space in Sofia and online.',
       locale: 'en_US',
       siteName: 'Yana Karnolska – Psychologist & Psychotherapist',
     },

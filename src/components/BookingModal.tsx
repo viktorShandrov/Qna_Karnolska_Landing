@@ -321,7 +321,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 >
                   {currentServices.map((service) => (
                     <option key={service.id} value={service.id}>
-                      {service.title} ({service.duration})
+                      {service.title} {service.price ? `· ${service.price}` : ''} {service.duration ? `(${service.duration})` : ''}
                     </option>
                   ))}
                 </select>
