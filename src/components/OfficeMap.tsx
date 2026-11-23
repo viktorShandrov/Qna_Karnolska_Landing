@@ -119,7 +119,7 @@ export const OfficeMap: React.FC = () => {
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#747D68] animate-pulse" />
                 <span className="text-[11px] font-serif font-semibold tracking-wide text-[#2C2A29] uppercase">
-                  Яна Кърнолска – Психолог
+                  Яна Кърнолска – Психолог & Спортен психолог
                 </span>
               </div>
               <p className="text-[11px] font-serif text-[#66635E] mt-0.5">

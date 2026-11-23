@@ -1006,8 +1006,8 @@ export const CONTACT_DATA = {
   location: "ж.к. Белите брези, 14, 1680 София (партер) / Онлайн",
   address: "ж.к. Белите брези, 14, 1680 София",
   fullAddress: "ж.к. Белите брези, 14, 1680 София",
-  googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=%D0%B6.%D0%BA.+%D0%91%D0%B5%D0%BB%D0%B8%D1%82%D0%B5+%D0%B1%D1%80%D0%B5%D0%B7%D0%B8+14%2C+1680+%D0%A1%D0%BE%D1%84%D0%B8%D1%8F",
-  googleMapsEmbedUrl: "https://maps.google.com/maps?q=%D0%B6.%D0%BA.+%D0%91%D0%B5%D0%BB%D0%B8%D1%82%D0%B5+%D0%B1%D1%80%D0%B5%D0%B7%D0%B8+14%2C+1680+%D0%A1%D0%BE%D1%84%D0%B8%D1%8F&t=&z=16&ie=UTF8&iwloc=&output=embed",
+  googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=%D0%AF%D0%BD%D0%B0+%D0%9A%D1%8A%D1%80%D0%BD%D0%BE%D0%BB%D1%81%D0%BA%D0%B0+%E2%80%93+%D0%9F%D1%81%D0%B8%D1%85%D0%BE%D0%BB%D0%BE%D0%B3+%26+%D0%A1%D0%BF%D0%BE%D1%80%D1%82%D0%B5%D0%BD+%D0%BF%D1%81%D0%B8%D1%85%D0%BE%D0%BB%D0%BE%D0%B3",
+  googleMapsEmbedUrl: "https://maps.google.com/maps?q=%D0%AF%D0%BD%D0%B0+%D0%9A%D1%8A%D1%80%D0%BD%D0%BE%D0%BB%D1%81%D0%BA%D0%B0+%E2%80%93+%D0%9F%D1%81%D0%B8%D1%85%D0%BE%D0%BB%D0%BE%D0%B3+%26+%D0%A1%D0%BF%D0%BE%D1%80%D1%82%D0%B5%D0%BD+%D0%BF%D1%81%D0%B8%D1%85%D0%BE%D0%BB%D0%BE%D0%B3&t=&z=16&ie=UTF8&iwloc=&output=embed",
   hours: "Понеделник – Петък: 09:00 – 19:00",
   viberChannelUrl: "https://invite.viber.com/?g2=AQBZPVj7o5QiqFdZ37s2LZC%2BgTLhK4rx2EBxQFalsjl7qro67JErAp%2BnrXrkae7v",
   socials: [
