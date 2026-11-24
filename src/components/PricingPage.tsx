@@ -358,10 +358,11 @@ export const PricingPage: React.FC<PricingPageProps> = ({
         {/* ============================================================== */}
         {/* CATEGORY TABS (Thematic sub-filter removed as requested)       */}
         {/* ============================================================== */}
-        <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-10 sm:mb-14">
+        <div className="flex flex-col items-center gap-3 mb-10 sm:mb-14">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 w-full max-w-2xl">
           <button
             onClick={() => setCategory('all')}
-            className={`px-6 sm:px-8 py-3 rounded-full text-xs sm:text-sm uppercase tracking-wider font-medium transition-all duration-300 flex items-center gap-2 ${
+            className={`w-full justify-center px-4 py-3 rounded-full text-xs sm:text-sm uppercase tracking-wider font-medium transition-all duration-300 flex items-center gap-2 ${
               category === 'all'
                 ? 'bg-[#676F5C] text-white shadow-md'
                 : 'bg-[#F2ECE1] text-[#4A4846] hover:bg-[#E5DDD0] hover:text-[#2C2A29] border border-[#DDD5C7]'
@@ -377,7 +378,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({
 
           <button
             onClick={() => setCategory('individual')}
-            className={`px-6 sm:px-8 py-3 rounded-full text-xs sm:text-sm uppercase tracking-wider font-medium transition-all duration-300 flex items-center gap-2 ${
+            className={`w-full justify-center px-4 py-3 rounded-full text-xs sm:text-sm uppercase tracking-wider font-medium transition-all duration-300 flex items-center gap-2 ${
               category === 'individual'
                 ? 'bg-[#676F5C] text-white shadow-md'
                 : 'bg-[#F2ECE1] text-[#4A4846] hover:bg-[#E5DDD0] hover:text-[#2C2A29] border border-[#DDD5C7]'
@@ -393,7 +394,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({
 
           <button
             onClick={() => setCategory('corporate')}
-            className={`px-6 sm:px-8 py-3 rounded-full text-xs sm:text-sm uppercase tracking-wider font-medium transition-all duration-300 flex items-center gap-2 ${
+            className={`w-full justify-center px-4 py-3 rounded-full text-xs sm:text-sm uppercase tracking-wider font-medium transition-all duration-300 flex items-center gap-2 ${
               category === 'corporate'
                 ? 'bg-[#676F5C] text-white shadow-md'
                 : 'bg-[#F2ECE1] text-[#4A4846] hover:bg-[#E5DDD0] hover:text-[#2C2A29] border border-[#DDD5C7]'
@@ -406,6 +407,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({
               {corporateCount}
             </span>
           </button>
+          </div>
 
           {category !== 'all' && (
             <button
