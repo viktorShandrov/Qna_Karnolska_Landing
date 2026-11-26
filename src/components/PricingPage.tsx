@@ -36,7 +36,7 @@ const SERVICE_ENRICHMENT: Record<string, {
   fullDescriptionEn: string;
 }> = {
   'individual-consultation': {
-    image: '/service-individual.png',
+    image: '/pic1_extended.jpeg',
     subtitle: 'Лично пространство за разбиране, вътрешни ресурси и растеж',
     subtitleEn: 'Personal space for understanding, inner resources and growth',
     suitableFor: [
@@ -55,7 +55,7 @@ const SERVICE_ENRICHMENT: Record<string, {
     fullDescriptionEn: 'Individual counseling supports self-awareness, uncovering inner resources, and developing adaptive coping strategies in a safe, strictly confidential environment.'
   },
   'personal-growth-consultation': {
-    image: '/pic1.jpeg',
+    image: '/pic1_extended.jpeg',
     subtitle: 'Откриване на ценностите, силните страни и потенциала',
     subtitleEn: 'Discovering core values, personal strengths and potential',
     suitableFor: [
@@ -74,7 +74,7 @@ const SERVICE_ENRICHMENT: Record<string, {
     fullDescriptionEn: 'Helps cultivate confidence, clear life direction and a deeper self-connection through structured guidance.'
   },
   'sports-consultation': {
-    image: '/pic2.jpeg',
+    image: '/pic1_extended.jpeg',
     subtitle: 'Шампионска нагласа, фокус и психологическа устойчивост',
     subtitleEn: 'Champion mindset, laser focus and mental toughness',
     suitableFor: [
@@ -93,7 +93,7 @@ const SERVICE_ENRICHMENT: Record<string, {
     fullDescriptionEn: 'Specialized psychological preparation for athletes, coaches, and sports clubs using scientifically verified techniques for peak performance.'
   },
   'business-consultation': {
-    image: '/pic3.jpeg',
+    image: '/pic1_extended.jpeg',
     subtitle: 'Лидерска устойчивост, кариерни избори и баланс',
     subtitleEn: 'Leadership resilience, career choices and work-life balance',
     suitableFor: [
@@ -112,7 +112,7 @@ const SERVICE_ENRICHMENT: Record<string, {
     fullDescriptionEn: 'Targeted support for managing workplace challenges, preventing executive burnout, and making grounded decisions under high pressure.'
   },
   'couples-consultation': {
-    image: '/service-couples.png',
+    image: '/pic1_extended.jpeg',
     subtitle: 'Възстановяване на диалога, доверието и близостта',
     subtitleEn: 'Restoring communication, trust and mutual closeness',
     suitableFor: [
@@ -131,7 +131,7 @@ const SERVICE_ENRICHMENT: Record<string, {
     fullDescriptionEn: 'A safe, neutral space where partners can express feelings without blame, understand core dynamics, and rebuild intimacy.'
   },
   'group-programs': {
-    image: '/pic4.jpeg',
+    image: '/pic1_extended.jpeg',
     subtitle: 'Групова динамика, емпатия и споделено преживяване',
     subtitleEn: 'Group dynamics, mutual empathy and shared growth',
     suitableFor: [
@@ -150,7 +150,7 @@ const SERVICE_ENRICHMENT: Record<string, {
     fullDescriptionEn: 'Group settings provide the powerful realization that you are not alone, offering constructive feedback and transformative peer connection.'
   },
   'corp-employee': {
-    image: '/service-online.png',
+    image: '/pic3_extended.jpg',
     subtitle: 'Индивидуална психологическа грижа за служители (EAP)',
     subtitleEn: 'Individual Employee Assistance & Wellbeing Support',
     suitableFor: [
@@ -169,7 +169,7 @@ const SERVICE_ENRICHMENT: Record<string, {
     fullDescriptionEn: 'Confidential sessions for staff sponsored by employers to maintain mental wellbeing and work-life balance.'
   },
   'corp-manager': {
-    image: '/pic3.jpeg',
+    image: '/pic1_extended.jpeg',
     subtitle: 'Психологическо консултиране за мениджъри и лидери',
     subtitleEn: 'Executive & Leadership Psychological Guidance',
     suitableFor: [
@@ -188,7 +188,7 @@ const SERVICE_ENRICHMENT: Record<string, {
     fullDescriptionEn: 'Tailored guidance for leaders to master executive presence, emotional resilience, and constructive feedback.'
   },
   'corp-seminar': {
-    image: '/pic1.jpeg',
+    image: '/pic3_extended.jpg',
     subtitle: 'Тематични интерактивни семинари и уебинари',
     subtitleEn: 'Interactive Corporate Seminars & Webinars',
     suitableFor: [
@@ -207,7 +207,7 @@ const SERVICE_ENRICHMENT: Record<string, {
     fullDescriptionEn: 'High-impact seminars combining scientific insights, practical tools, and interactive discussions for organizational teams.'
   },
   'corp-team-training': {
-    image: '/pic2.jpeg',
+    image: '/pic1_extended.jpeg',
     subtitle: 'Практически тренинг за екипна синергия и доверие',
     subtitleEn: 'Hands-on Team Synergy & Trust Workshop',
     suitableFor: [
@@ -226,7 +226,7 @@ const SERVICE_ENRICHMENT: Record<string, {
     fullDescriptionEn: 'Structured experiential training with simulations and facilitated reflection to build trust and high-performing team dynamics.'
   },
   'corp-diagnostics': {
-    image: '/pic4.jpeg',
+    image: '/pic1_extended.jpeg',
     subtitle: 'Изследване на психологическия климат и нивата на стрес',
     subtitleEn: 'Workplace Climate & Stress Diagnostics',
     suitableFor: [
@@ -245,7 +245,7 @@ const SERVICE_ENRICHMENT: Record<string, {
     fullDescriptionEn: 'Comprehensive assessment using validated metrics and qualitative interviews to evaluate team health and wellbeing.'
   },
   'corp-teambuilding': {
-    image: '/service-couples.png',
+    image: '/pic3_extended.jpg',
     subtitle: 'Тиймбилдинг с преживелищна психологическа програма',
     subtitleEn: 'Experiential Teambuilding with Psychological Program',
     suitableFor: [
