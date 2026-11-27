@@ -14,19 +14,19 @@ export const About: React.FC<AboutProps> = ({ onOpenBooking: _onOpenBooking }) =
 
   const additionalPhotos = [
     { 
-      src: '/yana_images/about.png', 
+      src: '/yana_images/about.webp', 
       alt: language === 'en' ? 'Yana Karnolska – Psychologist' : 'Яна Кърнолска – Психолог' 
     },
     { 
-      src: '/yana_images/2026-11-09 (1).png', 
+      src: '/yana_images/pic1.webp', 
       alt: language === 'en' ? 'Yana Karnolska during consultation' : 'Яна Кърнолска по време на консултация' 
     },
     { 
-      src: '/yana_images/2026-11-09 (2).png', 
+      src: '/yana_images/pic2.webp', 
       alt: language === 'en' ? 'Yana Karnolska – Psychologist Sofia' : 'Яна Кърнолска – Психолог София' 
     },
     { 
-      src: '/yana_images/2026-11-09 (3).png', 
+      src: '/yana_images/pic3.webp', 
       alt: language === 'en' ? 'Yana Karnolska in her cabinet' : 'Яна Кърнолска в кабинета' 
     },
   ];
@@ -157,7 +157,7 @@ export const About: React.FC<AboutProps> = ({ onOpenBooking: _onOpenBooking }) =
             <div className="bg-[#444E3F] rounded-3xl overflow-hidden border border-white/15 shadow-2xl grid grid-cols-1 md:grid-cols-12 items-center">
               <div className="md:col-span-7 h-[280px] sm:h-[350px] md:h-[400px] overflow-hidden relative">
                 <img
-                  src="/yana_images/room.png"
+                  src="/yana_images/room.webp"
                   alt={language === 'en' ? 'Psychological cabinet in Sofia - Beli Brezi' : 'Кабинет по психология в София - Белите брези'}
                   className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                   loading="lazy"
