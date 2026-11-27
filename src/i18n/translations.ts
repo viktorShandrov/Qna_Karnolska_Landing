@@ -414,7 +414,7 @@ export const translations: Record<Language, Translations> = {
           id: 'dimitar-apostolov',
           author: 'Димитър Апостолов',
           initial: 'Д',
-          avatarColor: 'bg-[#1976D2]',
+          avatarColor: 'bg-[#37855c]',
           reviewCount: '4 отзива • 0 снимки',
           rating: 5,
           date: '25.11.2026',
