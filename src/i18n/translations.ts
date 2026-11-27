@@ -808,7 +808,45 @@ export const translations: Record<Language, Translations> = {
             date: '3 days ago',
             text: 'Ana, thank you sincerely for these touching and warm words! It is a genuine honor and pleasure to walk this journey together with you.'
           }
-        }
+        },
+        
+  {
+    "id": "dimitar-apostolov",
+    "author": "Dimitar Apostolov",
+    "initial": "D",
+    "avatarColor": "bg-[#37855c]",
+    "reviewCount": "4 reviews • 0 photos",
+    "rating": 5,
+    "date": "25.11.2026",
+    "isNew": true,
+    "quote": "Amazing specialist! Working with Yana brought me a lot of clarity, confidence, and real practical guidance. Extremely fair and professional attitude.",
+    "details": "Google review",
+    "ownerReply": {
+      "author": "Yana Karnolska – Psychologist & Sport Psychologist",
+      "role": "Owner",
+      "date": "25.11.2026",
+      "text": "Thank you warmly for your trust and high rating, Dimitar! I am so glad the process has brought clarity, confidence, and concrete steps you can apply in practice. I wish you lots of calm, courage, and successful results ahead!"
+    }
+  },
+  {
+    "id": "ivaylo-filipov",
+    "author": "Ivaylo Filipov",
+    "initial": "I",
+    "avatarColor": "bg-[#1976D2]",
+    "reviewCount": "4 reviews • 0 photos",
+    "rating": 5,
+    "date": "25.11.2026",
+    "isNew": true,
+    "quote": "As someone connected to sports, I was looking for a specialist who understands pressure and an athlete's mindset. Yana helped me work on my concentration, self-confidence, and stress management.",
+    "details": "Google review",
+    "ownerReply": {
+      "author": "Yana Karnolska – Psychologist & Sport Psychologist",
+      "role": "Owner",
+      "date": "25.11.2026",
+      "text": "Thank you warmly for sharing your experience and for your trust, Ivaylo! It is important to me to work with an athlete's mindset in a practical and sustainable way, so that concentration, self-confidence, and stress management turn into real support. I wish you great success and calm in key moments!"
+    }
+  }
+
       ]
     },
     articles: {
