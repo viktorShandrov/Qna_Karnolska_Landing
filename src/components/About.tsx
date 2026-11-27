@@ -13,6 +13,10 @@ export const About: React.FC<AboutProps> = ({ onOpenBooking: _onOpenBooking }) =
 
   const additionalPhotos = [
     { 
+      src: '/yana_images/about.png', 
+      alt: language === 'en' ? 'Yana Karnolska – Psychologist' : 'Яна Кърнолска – Психолог' 
+    },
+    { 
       src: '/yana_images/2026-11-09 (1).png', 
       alt: language === 'en' ? 'Yana Karnolska during consultation' : 'Яна Кърнолска по време на консултация' 
     },
@@ -33,14 +37,15 @@ export const About: React.FC<AboutProps> = ({ onOpenBooking: _onOpenBooking }) =
         {/* Main 2-Column Section */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           
-          {/* Left Column: Main Photo (about.png - normal rounded corners) */}
+          {/* Left Column: YouTube Shorts Video */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[340px] sm:max-w-[380px] aspect-[4/5] overflow-hidden rounded-2xl sm:rounded-3xl shadow-2xl border border-white/15">
-              <img
-                src="/yana_images/about.png"
-                alt={t.about.imageAlt}
-                className="w-full h-full object-cover"
-                loading="lazy"
+            <div className="relative w-full max-w-[280px] sm:max-w-[310px] rounded-2xl sm:rounded-3xl shadow-2xl border border-white/15 overflow-hidden" style={{ aspectRatio: '9/16' }}>
+              <iframe
+                className="absolute top-0 left-0 w-full h-full"
+                src="https://www.youtube.com/embed/qW8R2LAJEvc?rel=0&modestbranding=1&playsinline=1"
+                title={t.about.imageAlt}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
               />
             </div>
           </div>
@@ -145,7 +150,7 @@ export const About: React.FC<AboutProps> = ({ onOpenBooking: _onOpenBooking }) =
                 </h4>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 lg:gap-8">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 lg:gap-8">
                 {additionalPhotos.map((photo, idx) => (
                   <div
                     key={idx}
