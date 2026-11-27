@@ -9,6 +9,7 @@ interface AboutProps {
 
 export const About: React.FC<AboutProps> = ({ onOpenBooking: _onOpenBooking }) => {
   const [showExtended, setShowExtended] = useState(false);
+  const [showVideo, setShowVideo] = useState(false);
   const { t, language } = useLanguage();
 
   const additionalPhotos = [
@@ -42,11 +43,55 @@ export const About: React.FC<AboutProps> = ({ onOpenBooking: _onOpenBooking }) =
             <div className="relative w-full max-w-[280px] sm:max-w-[310px] rounded-2xl sm:rounded-3xl shadow-2xl border border-white/15 overflow-hidden" style={{ aspectRatio: '9/16' }}>
               <iframe
                 className="absolute top-0 left-0 w-full h-full"
-                src="https://www.youtube.com/embed/qW8R2LAJEvc?rel=0&modestbranding=1&playsinline=1"
+                src={
+                  showVideo
+                    ? "https://www.youtube.com/embed/qW8R2LAJEvc?rel=0&modestbranding=1&playsinline=1&autoplay=1"
+                    : "https://www.youtube.com/embed/qW8R2LAJEvc?rel=0&modestbranding=1&playsinline=1"
+                }
                 title={t.about.imageAlt}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
               />
+
+              {/* Thumbnail overlay */}
+              {!showVideo && (
+                <button
+                  onClick={() => setShowVideo(true)}
+                  className="absolute inset-0 w-full h-full group cursor-pointer border-0 p-0 bg-transparent"
+                  aria-label="Пусни видео"
+                >
+                  {/* Thumbnail image */}
+                  <img
+                    src="/YouTube/thumbnail-hello.webp"
+                    alt="Яна Кърнолска – видео"
+                    className="absolute inset-0 w-full h-full object-cover"
+                    draggable={false}
+                  />
+
+                  {/* Dark overlay on hover */}
+                  <div className="absolute inset-0 bg-black/10 group-hover:bg-black/25 transition-colors duration-300" />
+
+                  {/* Play button */}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="relative flex items-center justify-center">
+                      {/* Pulsing ring */}
+                      <div className="absolute w-20 h-20 rounded-full bg-white/20 animate-ping group-hover:bg-white/30" />
+                      {/* Button circle */}
+                      <div className="relative w-16 h-16 rounded-full bg-white/90 group-hover:bg-white group-hover:scale-110 transition-all duration-300 shadow-2xl flex items-center justify-center">
+                        {/* Play triangle */}
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                          fill="currentColor"
+                          className="w-7 h-7 text-[#525D4D] ml-1"
+                        >
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </button>
+              )}
             </div>
           </div>
 
