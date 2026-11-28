@@ -465,7 +465,7 @@ export const translations: Record<Language, Translations> = {
           readTime: '4 мин четене',
           date: 'Септември 2026',
           excerpt: 'Защо непрекъснатите опити за контрол хранят безпокойството и как осъзнатото приемане отваря врата към истинско облекчение.',
-          image: '/Articles Images/pic1.jpeg',
+          image: '/services/pic1.webp',
           quote: 'Тревожността не е признак за слабост или дефект. Тя е вътрешен сигнал, който ни кани да спрем и да се вслушаме в себе си.',
           fullContent: [
             'Всеки от нас се е сблъсквал с онова специфично стягане в гърдите, рояка от натрапчиви мисли за бъдещето и усещането, че губим почва под краката си.',
@@ -487,7 +487,7 @@ export const translations: Record<Language, Translations> = {
           readTime: '5 мин четене',
           date: 'Август 2026',
           excerpt: 'Изкуството да пазим собствената си жизнена енергия и душевен мир, без страх от отхвърляне или конфликт с околните.',
-          image: '/Articles Images/pic2.jpeg',
+          image: '/services/pic2.webp',
           quote: 'Поставянето на здравословни граници не е стена срещу света. То е врата с ясен ключ към взаимно уважение и автентичност.',
           fullContent: [
             'Колко често ви се случва да кажете „да“ на чужда молба, докато цялото ви същество вика „не“?',
@@ -509,7 +509,7 @@ export const translations: Record<Language, Translations> = {
           readTime: '6 мин четене',
           date: 'Юли 2026',
           excerpt: 'Кога умората спира да бъде просто физическа и се превръща в дълбок сигнал за необходимост от цялостно пренареждане на ежедневието.',
-          image: '/Articles Images/pic3.jpeg',
+          image: '/services/pic3.webp',
           quote: 'Възстановяването от прегаряне не е просто уикенд с повече сън, а смелостта да променим връзката със себе си и своите изисквания.',
           fullContent: [
             'Синдромът на прегаряне не се появява за една нощ. Той е бавен и постепенен процес, при който дългосрочният стрес изчерпва емоционалните, физическите и менталните ни ресурси.',
@@ -866,7 +866,7 @@ export const translations: Record<Language, Translations> = {
           readTime: '4 min read',
           date: 'September 2026',
           excerpt: 'Why continuous attempts to control nourish anxiety, and how mindful acceptance opens the door to genuine relief.',
-          image: '/Articles Images/pic1.jpeg',
+          image: '/services/pic1.webp',
           quote: 'Anxiety is not a sign of weakness or flaw. It is an internal signal inviting us to pause and listen to ourselves.',
           fullContent: [
             'Everyone encounters that distinct tightness in the chest and racing thoughts about tomorrow.',
@@ -888,7 +888,7 @@ export const translations: Record<Language, Translations> = {
           readTime: '5 min read',
           date: 'August 2026',
           excerpt: 'The art of protecting vital energy and peace of mind without fearing rejection or interpersonal conflict.',
-          image: '/Articles Images/pic2.jpeg',
+          image: '/services/pic2.webp',
           quote: 'Setting healthy boundaries is not building a fortress against the world; it is providing a clear key to mutual respect and authenticity.',
           fullContent: [
             'How often do you say "yes" when every ounce of your being whispers "no"?',
@@ -910,7 +910,7 @@ export const translations: Record<Language, Translations> = {
           readTime: '6 min read',
           date: 'July 2026',
           excerpt: 'When exhaustion ceases to be merely physical and becomes a deep calling to realign daily priorities.',
-          image: '/Articles Images/pic3.jpeg',
+          image: '/services/pic3.webp',
           quote: 'Recovering from burnout is not simply sleeping longer on weekends; it requires the courage to transform how we relate to ourselves.',
           fullContent: [
             'Burnout syndrome does not happen overnight. It is a progressive accumulation of prolonged stress that gradually depletes our reserves.',

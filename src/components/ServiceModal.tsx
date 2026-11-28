@@ -59,7 +59,7 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({
             <div className="sm:col-span-5 flex justify-center">
               <div className="w-full max-w-[200px] aspect-[3/4] overflow-hidden rounded-t-[120px] rounded-b-xl relative bg-[#E5DFD4] shadow-md">
                 <img
-                  src={localizedService.image || '/service-individual.png'}
+                  src={localizedService.image || '/services/service-individual.webp'}
                   alt={localizedService.title}
                   className="w-full h-full object-cover"
                 />

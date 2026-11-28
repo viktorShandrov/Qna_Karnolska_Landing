@@ -30,13 +30,13 @@ interface AdminArticlesModalProps {
 }
 
 const ARTICLE_FOLDER_IMAGES = [
-  { id: 'pic1', label: 'Снимка 1 (Природа & Спокойствие)', url: '/Articles Images/pic1.jpeg' },
-  { id: 'pic2', label: 'Снимка 2 (Уют & Терапия)', url: '/Articles Images/pic2.jpeg' },
-  { id: 'pic3', label: 'Снимка 3 (Баланс & Хармония)', url: '/Articles Images/pic3.jpeg' },
-  { id: 'pic4', label: 'Снимка 4 (Светлина & Пространство)', url: '/Articles Images/pic4.jpeg' },
-  { id: 'service-individual', label: 'Индивидуална терапия', url: '/Articles Images/service-individual.png' },
-  { id: 'service-couples', label: 'Терапия за двойки', url: '/Articles Images/service-couples.png' },
-  { id: 'service-online', label: 'Онлайн консултации', url: '/Articles Images/service-online.png' },
+  { id: 'pic1', label: 'Снимка 1 (Природа & Спокойствие)', url: '/services/pic1.webp' },
+  { id: 'pic2', label: 'Снимка 2 (Уют & Терапия)', url: '/services/pic2.webp' },
+  { id: 'pic3', label: 'Снимка 3 (Баланс & Хармония)', url: '/services/pic3.webp' },
+  { id: 'pic4', label: 'Снимка 4 (Светлина & Пространство)', url: '/services/pic4.webp' },
+  { id: 'service-individual', label: 'Индивидуална терапия', url: '/services/service-individual.webp' },
+  { id: 'service-couples', label: 'Терапия за двойки', url: '/services/service-couples.webp' },
+  { id: 'service-online', label: 'Онлайн консултации', url: '/services/service-online.webp' },
 ];
 
 const CATEGORY_PRESETS_BG = [
@@ -161,7 +161,7 @@ export const AdminArticlesModal: React.FC<AdminArticlesModalProps> = ({
     setFormCategory('Личностно развитие');
     setFormReadTime('5 мин четене');
     setFormDate(formattedDateBg);
-    setFormImage('/Articles Images/pic1.jpeg');
+    setFormImage('/services/pic1.webp');
     setFormQuote('');
     setFormExcerpt('');
     setFormFullContent('');

@@ -116,7 +116,7 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService, onNavigateT
               {/* Arched Top Image */}
               <div className="w-full max-h-[220px] sm:max-h-[240px] aspect-[4/3.5] overflow-hidden rounded-t-[120px] sm:rounded-t-[140px] relative bg-[#E8E2D7]">
                 <img
-                  src={service.image || '/service-individual.png'}
+                  src={service.image || '/services/service-individual.webp'}
                   alt={service.title}
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   loading="lazy"
